@@ -1,17 +1,42 @@
 ---
 const items = [
-  { q: '零基础能不能报名？', a: '可以。招新不要求提前掌握复杂算法或深度学习框架，更看重真实兴趣、数学与英语基础以及持续投入的意愿。入组后按研讨班节奏系统补基础。' },
-  { q: '非计算机专业欢迎吗？', a: '欢迎。章程明确不限专业，欢迎计算机、软件工程、智能科学、网络工程、信息安全等专业，也欢迎对人工智能有浓厚兴趣的跨专业同学。非科班同学报告选题以经典论文为主。' },
-  { q: '寒暑假线上开会怎么安排？', a: '寒暑假约有一半时间仍需开会，形式为线上（腾讯会议），不因假期中断。成员在家或外地均可参加，不需要为开会返校。' },
-  { q: '和课业 / 考研冲突吗？', a: '常规组每两周一次研讨会，DRSL 组另有一次组会。时间投入不作硬性考核，但研究连续性依赖稳定投入。若计划考研，DRSL 的发展方向本就默认本科阶段准备研究生考试，两者目标一致。' },
-  { q: '如何申请旁听？', a: '尚未报名或当年未被录取的学生，可申请旁听一至两次活动，旁听后自行决定是否报名。旁听不占正式名额，也不计入成员资格。可通过报名邮箱联系申请。' },
+  {
+    q: '零基础能不能报名？',
+    a: '可以。招新不要求提前掌握复杂算法或深度学习框架，更看重真实兴趣、数学与英语基础以及持续投入的意愿。入组后按研讨班节奏系统补基础。',
+    qEn: 'Can I apply with zero background?',
+    aEn: 'Yes. Recruitment does not require prior mastery of complex algorithms or deep learning frameworks; we value genuine interest, foundations in mathematics and English, and willingness to commit consistently. Foundations are built systematically along the seminar pace after joining.',
+  },
+  {
+    q: '非计算机专业欢迎吗？',
+    a: '欢迎。章程明确不限专业，欢迎计算机、软件工程、智能科学、网络工程、信息安全等专业，也欢迎对人工智能有浓厚兴趣的跨专业同学。非科班同学报告选题以经典论文为主。',
+    qEn: 'Are non-CS majors welcome?',
+    aEn: 'Yes. The charter explicitly sets no major restriction: students from computer science, software engineering, intelligent science, networking, information security, and other majors are welcome, as are cross-disciplinary students with a strong interest in artificial intelligence. Non-CS students mainly choose classic papers as presentation topics.',
+  },
+  {
+    q: '寒暑假线上开会怎么安排？',
+    a: '寒暑假约有一半时间仍需开会，形式为线上（腾讯会议），不因假期中断。成员在家或外地均可参加，不需要为开会返校。',
+    qEn: 'How do online meetings work during winter and summer breaks?',
+    aEn: 'About half of the winter and summer breaks still involves meetings, held online via Tencent Meeting, without interruption during vacations. Members can join from home or elsewhere and do not need to return to campus for meetings.',
+  },
+  {
+    q: '和课业 / 考研冲突吗？',
+    a: '常规组每两周一次研讨会，DRSL 组另有一次组会。时间投入不作硬性考核，但研究连续性依赖稳定投入。若计划考研，DRSL 的发展方向本就默认本科阶段准备研究生考试，两者目标一致。',
+    qEn: 'Does it conflict with coursework or graduate entrance exams?',
+    aEn: 'The regular track holds a seminar every two weeks, and DRSL holds an additional bi-weekly group meeting. Time commitment is not a rigid assessment, but research continuity depends on steady investment. If you plan to take the graduate entrance exam, the DRSL direction is already designed around preparing for graduate school during the undergraduate stage — the two goals align.',
+  },
+  {
+    q: '如何申请旁听？',
+    a: '尚未报名或当年未被录取的学生，可申请旁听一至两次活动，旁听后自行决定是否报名。旁听不占正式名额，也不计入成员资格。可通过报名邮箱联系申请。',
+    qEn: 'How do I apply to audit a session?',
+    aEn: 'Students who have not yet applied or were not admitted this year may request to audit one or two sessions, then decide whether to apply. Auditing takes no formal slot and does not count toward membership. Contact us via the application email listed on the Join page.',
+  },
 ];
 ---
 <div class="faq">
   {items.map((it) => (
     <details>
-      <summary>{it.q}</summary>
-      <p>{it.a}</p>
+      <summary><span class="i18n-zh">{it.q}</span><span class="i18n-en">{it.qEn}</span></summary>
+      <p><span class="i18n-zh">{it.a}</span><span class="i18n-en">{it.aEn}</span></p>
     </details>
   ))}
 </div>

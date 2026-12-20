@@ -3,55 +3,104 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
 const entries = await getCollection('charter');
-const entry = entries.sort((a, b) => a.data.order - b.data.order)[0];
-const { Content, headings } = await render(entry);
-const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+const zhEntry = entries
+  .filter((e) => (e.data.lang || 'zh') === 'zh')
+  .sort((a, b) => a.data.order - b.data.order)[0];
+const enEntry = entries
+  .filter((e) => e.data.lang === 'en')
+  .sort((a, b) => a.data.order - b.data.order)[0];
+
+const zhRendered = await render(zhEntry);
+const enRendered = enEntry ? await render(enEntry) : null;
+
+const toc = zhRendered.headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+const tocEn = enRendered
+  ? enRendered.headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }))
+  : [];
 ---
-<BaseLayout title="公开章程" description="SJAI 人工智能研究小组章程（公开版），8 章 37 条。">
+<BaseLayout
+  title="公开章程"
+  titleEn="Public Charter"
+  description="SJAI 人工智能研究小组章程（公开版），8 章 37 条。"
+  descriptionEn="SJAI Artificial Intelligence Research Group Charter (public version) — 8 chapters, 37 articles. The Chinese text prevails; the English translation is for reference only."
+>
 
   <section class="wrap" style="padding-top:3rem">
-    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">CHARTER / 公开章程</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 .5rem">SJAI 人工智能研究小组章程</h1>
-    <p class="mono muted" style="font-size:.78rem">{entry.data.version} · 8 章 37 条</p>
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">
+      <span class="i18n-zh">CHARTER / 公开章程</span>
+      <span class="i18n-en">CHARTER / PUBLIC CHARTER</span>
+    </div>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 .5rem">
+      <span class="i18n-zh">SJAI 人工智能研究小组章程</span>
+      <span class="i18n-en">SJAI Artificial Intelligence Research Group Charter</span>
+    </h1>
+    <p class="mono muted" style="font-size:.78rem">
+      <span class="i18n-zh">{zhEntry.data.version} · 8 章 37 条</span>
+      <span class="i18n-en">{enEntry?.data.version || '2026-12 Revision'} · 8 chapters, 37 articles</span>
+    </p>
+    <div class="card" style="margin-top:1.2rem;padding:.95rem 1.2rem;border-color:rgb(var(--accent)/.32)">
+      <p class="muted" style="font-size:.82rem;margin:0">
+        <span class="i18n-zh"><strong class="accent">中文文本为准：</strong>本章程以中文文本为权威版本；英文译本仅供参考，不具解释效力。</span>
+        <span class="i18n-en"><strong class="accent">Chinese text prevails:</strong> The Chinese text of this charter is the authoritative version; the English translation is provided for reference only and has no interpretive effect.</span>
+      </p>
+    </div>
   </section>
 
   <div class="wrap charter-layout" style="display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:3rem;padding-top:2rem">
-    <article class="prose">
-      <Content />
-    </article>
+    <div>
+      <article class="prose i18n-zh">
+        <zhRendered.Content />
+      </article>
+      {enRendered && (
+        <article class="prose i18n-en">
+          <enRendered.Content />
+        </article>
+      )}
+    </div>
     <aside class="toc" style="position:sticky;top:96px;align-self:start;min-width:170px">
       <div class="mono muted" style="font-size:.68rem;letter-spacing:.1em;margin-bottom:.8rem">ON THIS PAGE</div>
-      <nav id="toc-nav">
+      <nav id="toc-nav" class="i18n-zh">
         {toc.map((h) => <a href={`#${h.slug}`} data-slug={h.slug}>{h.text}</a>)}
+      </nav>
+      <nav id="toc-nav-en" class="i18n-en">
+        {tocEn.map((h) => <a href={`#${h.slug}`} data-slug={h.slug}>{h.text}</a>)}
       </nav>
     </aside>
   </div>
 
   <div class="wrap" style="margin-top:2rem">
     <div class="card" style="padding:1.2rem 1.5rem">
-      <p class="muted" style="font-size:.82rem;margin:0">
+      <p class="muted i18n-zh" style="font-size:.82rem;margin:0">
         本章程为对外公开基准文本。涉及成果署名具体位次、组内激励办法等内部实施细则，由指导教师另行制定并向全体成员公布，不在本页展示。
+      </p>
+      <p class="muted i18n-en" style="font-size:.82rem;margin:0">
+        This charter is the public baseline text. Internal implementation rules — such as specific authorship order and internal incentive policies — are formulated separately by the faculty advisor and announced to all members, and are not shown on this page.
       </p>
     </div>
   </div>
 
   <script>
     import { copyText, showToast } from '../scripts/clipboard';
-    // 防爬虫：章程第七条的邮箱以占位符「liuruoze〔AT〕163.com」写入源文件，
+    const isEn = () => document.documentElement.dataset.lang === 'en';
+    // 防爬虫：章程第七条的邮箱以占位符「liuruoze〔AT〕163.com」写入源文件（中文与英文参考译本均如此），
     // 静态产物中无明文邮箱、无 mailto 链接；运行时由 JS 拼接还原为可点击复制的邮箱。
     // 制度条文其余文字逐字保留，此处只还原联系方式呈现形式。
     (function () {
-      const body = document.querySelector('.prose');
-      if (body) {
-        const u = 'liuruoze', d = '163.com';
-        const shown = u + '@' + d;
-        const html = '<span class="js-email" data-user="' + u + '" data-domain="' + d + '" style="cursor:pointer;border-bottom:1px dashed rgb(var(--accent))" title="点击复制邮箱">' + shown + '</span>';
+      const bodies = document.querySelectorAll('.prose');
+      const u = 'liuruoze', d = '163.com';
+      const shown = u + '@' + d;
+      const html = '<span class="js-email" data-user="' + u + '" data-domain="' + d + '" style="cursor:pointer;border-bottom:1px dashed rgb(var(--accent))" title="点击复制邮箱 / Click to copy email">' + shown + '</span>';
+      bodies.forEach((body) => {
         body.innerHTML = body.innerHTML.replace(/liuruoze〔AT〕163\.com/g, html);
-      }
+      });
       const bindCopy = (node: HTMLElement, email: string) => {
         const copy = async () => {
           const ok = await copyText(email);
-          showToast(ok ? `邮箱已复制：${email}` : '已显示，请手动复制');
+          showToast(
+            ok
+              ? (isEn() ? `Email copied: ${email}` : `邮箱已复制：${email}`)
+              : (isEn() ? 'Shown — please copy it manually' : '已显示，请手动复制')
+          );
         };
         node.addEventListener('click', copy);
         node.addEventListener('keydown', (e) => { if (e.key === 'Enter') copy(); });
@@ -70,7 +119,7 @@ const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, te
         span.className = 'mono charter-email';
         span.setAttribute('role', 'button');
         span.setAttribute('tabindex', '0');
-        span.title = '点击复制邮箱';
+        span.title = '点击复制邮箱 / Click to copy email';
         span.style.cursor = 'pointer';
         span.style.borderBottom = '1px dashed rgb(var(--accent))';
         bindCopy(span, email);
@@ -80,14 +129,15 @@ const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, te
   </script>
   <script>
     (function () {
-      const links = Array.from(document.querySelectorAll('#toc-nav a')) as HTMLAnchorElement[];
+      const links = Array.from(document.querySelectorAll('#toc-nav a, #toc-nav-en a')) as HTMLAnchorElement[];
       if (!links.length) return;
+      const targets = links.map((a) => document.getElementById(a.dataset.slug || '')).filter(Boolean) as HTMLElement[];
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.dataset.slug === e.target.id));
         });
       }, { rootMargin: '-90px 0px -70% 0px' });
-      links.forEach((a) => { const t = document.getElementById(a.dataset.slug || ''); if (t) obs.observe(t); });
+      targets.forEach((t) => obs.observe(t));
     })();
   </script>
 </BaseLayout>

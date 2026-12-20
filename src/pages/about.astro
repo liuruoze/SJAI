@@ -6,13 +6,21 @@ import { SITE } from '../config/site';
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
 ---
-<BaseLayout title="关于与指导教师" description="SJAI 依托三江学院计算机科学与工程学院，采用跨校混编研讨机制，由刘若泽老师指导。">
+<BaseLayout
+  title="关于我们"
+  titleEn="About Us"
+  description="SJAI 依托三江学院计算机科学与工程学院，采用跨校混编研讨机制，由刘若泽老师指导。"
+  descriptionEn="SJAI is hosted by the School of Computer Science and Engineering at Sanjiang University, running cross-university joint seminars under the mentorship of Dr. Ruoze Liu."
+>
 
   <section class="wrap section" style="padding-bottom:2rem">
-    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">ABOUT SJAI / 关于我们</div>
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">
+      <span class="i18n-zh">ABOUT SJAI / 关于我们</span>
+      <span class="i18n-en">ABOUT SJAI</span>
+    </div>
     <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">
       <span class="i18n-zh">{SITE.tagline}</span>
-      <span class="i18n-en">Undergraduate AI Academic Training Platform</span>
+      <span class="i18n-en">An AI Academic Training Platform for Undergraduates</span>
     </h1>
     <p class="i18n-zh" style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
       {SITE.fullName}依托{SITE.org}运行，由指导教师（及组内合作教师）负责组织与指导。SJAI 是一个面向本科生的学术训练平台，不是学生社团，也不是课程补习班。
@@ -55,7 +63,10 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
 
   <!-- 指导教师：肖像 + GitHub 主页显眼入口 + 中英双语履历 -->
   <section class="wrap section" style="padding-top:3rem">
-    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em;margin-bottom:1.2rem">FACULTY / 指导教师</div>
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em;margin-bottom:1.2rem">
+      <span class="i18n-zh">FACULTY / 指导教师</span>
+      <span class="i18n-en">FACULTY / ADVISOR</span>
+    </div>
     <div class="card faculty-card">
       <div class="faculty-layout">
         <aside class="faculty-aside">
@@ -68,8 +79,8 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
               <span class="i18n-zh">刘若泽 <span class="mono muted" style="font-size:.78rem;font-weight:400">/ Ruoze Liu</span></span>
               <span class="i18n-en">Dr. Ruoze Liu</span>
             </div>
-            <div class="mono accent i18n-zh" style="font-size:.74rem;margin-top:.25rem">南京大学人工智能博士 · 特聘副教授</div>
-            <div class="mono accent i18n-en" style="font-size:.74rem;margin-top:.25rem">Ph.D. in AI (NJU) · Distinguished Assoc. Prof.</div>
+            <div class="mono accent i18n-zh" style="font-size:.74rem;margin-top:.25rem">南京大学人工智能博士 · 讲师、特聘副教授</div>
+            <div class="mono accent i18n-en" style="font-size:.74rem;margin-top:.25rem">Ph.D. in AI (NJU) · Lecturer &amp; Distinguished Associate Professor</div>
           </div>
 
           <a class="github-card" href="https://github.com/liuruoze" target="_blank" rel="noopener noreferrer">
@@ -94,12 +105,7 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
         </aside>
 
         <div class="faculty-main">
-          <div class="faculty-tabs" role="tablist">
-            <button class="tab-btn mono" data-tab="zh" style="background:rgb(var(--accent)/.09);color:rgb(var(--fg))">中文简介</button>
-            <button class="tab-btn mono" data-tab="en" style="background:transparent;color:rgb(var(--muted))">English Bio</button>
-          </div>
-
-          <div class="tab-panel" id="tab-zh">
+          <div class="bio-panel i18n-zh">
             <h2 style="font-size:1.55rem;font-weight:700;margin:0">刘若泽 <span class="mono muted" style="font-size:.82rem;font-weight:400">/ Dr. Ruoze Liu</span></h2>
             <p class="mono accent" style="font-size:.8rem;margin:.45rem 0 1.35rem">博士 · 三江学院计算机科学与工程学院讲师、特聘副教授</p>
             <p style="color:rgb(var(--fg)/.9)">
@@ -116,17 +122,20 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
             </p>
           </div>
 
-          <div class="tab-panel" id="tab-en" style="display:none">
+          <div class="bio-panel i18n-en">
             <h2 style="font-size:1.55rem;font-weight:700;margin:0">Dr. Ruoze Liu</h2>
-            <p class="mono accent" style="font-size:.8rem;margin:.45rem 0 1.35rem">Distinguished Associate Professor · Sanjiang University</p>
+            <p class="mono accent" style="font-size:.8rem;margin:.45rem 0 1.35rem">Ph.D. · Lecturer &amp; Distinguished Associate Professor, School of Computer Science and Engineering, Sanjiang University</p>
             <p style="color:rgb(var(--fg)/.9)">
-              Dr. Ruoze Liu received his Ph.D. in Artificial Intelligence from Nanjing University and his B.S. degree from Sun Yat-sen University. He currently serves as a Distinguished Associate Professor at the School of Computer Science and Engineering, Sanjiang University.
+              Dr. Ruoze Liu received his B.S. degree from Sun Yat-sen University and his Ph.D. in Artificial Intelligence from Nanjing University. He is a member of the China Computer Federation (CCF). His research interests include artificial intelligence, deep learning, reinforcement learning, multi-agent learning, large model optimization, intelligent decision-making, and game AI.
             </p>
             <p style="color:rgb(var(--fg)/.9)">
-              His research interests include artificial intelligence, deep learning, reinforcement learning, large model optimization, and intelligent decision-making. He has published over 10 peer-reviewed papers in prestigious venues including AAAI, JAIR, IEEE Transactions on Games, and Pattern Recognition, and serves as a reviewer for international AI journals.
+              He has published more than 10 papers in high-level international journals and conferences including AAAI, JAIR, IEEE Transactions on Games, and Pattern Recognition (SCI Q1). He serves as a reviewer for international journals such as IEEE Transactions on Games, Telematics and Informatics Reports (Elsevier), and Frontiers in Computer Science, has led several major university-level research projects, and has participated in key projects of the National Natural Science Foundation of China, innovation group projects, and programs of the State Key Laboratory.
+            </p>
+            <p style="color:rgb(var(--fg)/.9)">
+              His open-source projects on <a class="inline-gh" href="https://github.com/liuruoze" target="_blank" rel="noopener noreferrer">GitHub (github.com/liuruoze) ↗</a> and Gitee have garnered <strong class="accent">10,000+ stars</strong>. He holds 3 granted national invention patents, with several additional patent applications filed via Sanjiang University, and his technical blog has attracted over 1 million views (a single flagship post, “A Gentle Introduction to Neural Networks”, has been read more than 400,000 times).
             </p>
             <p style="color:rgb(var(--fg)/.9);margin-bottom:0">
-              His open-source projects on <a class="inline-gh" href="https://github.com/liuruoze" target="_blank" rel="noopener noreferrer">GitHub (github.com/liuruoze) ↗</a> and Gitee have garnered <strong class="accent">10,000+ stars</strong>, and his technical blogs have attracted over 1 million views. Many students he mentored have joined NVIDIA (US HQ), Microsoft China, Tencent, Alibaba, and Huawei.
+              Many undergraduates and graduate students he has mentored have joined technology companies including NVIDIA (US Headquarters), Microsoft China, Tencent, Alibaba, and Huawei.
             </p>
           </div>
         </div>
@@ -134,28 +143,6 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
     </div>
   </section>
 
-  <script>
-    function setBioTab(tab: string) {
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        const on = (b as HTMLElement).dataset.tab === tab;
-        (b as HTMLElement).style.color = on ? 'rgb(var(--fg))' : 'rgb(var(--muted))';
-        (b as HTMLElement).style.background = on ? 'rgb(var(--accent)/.09)' : 'transparent';
-      });
-      const zh = document.getElementById('tab-zh');
-      const en = document.getElementById('tab-en');
-      if (zh) zh.style.display = tab === 'zh' ? 'block' : 'none';
-      if (en) en.style.display = tab === 'en' ? 'block' : 'none';
-    }
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setBioTab((btn as HTMLElement).dataset.tab || 'zh'));
-    });
-    // Sync with global header EN / 中 toggle
-    setBioTab(document.documentElement.dataset.lang === 'en' ? 'en' : 'zh');
-    window.addEventListener('sjai-lang-change', (e) => {
-      const lang = (e as CustomEvent)?.detail?.lang === 'en' ? 'en' : 'zh';
-      setBioTab(lang);
-    });
-  </script>
 </BaseLayout>
 
 <style>
@@ -189,10 +176,8 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
   .github-stars { font-size: .66rem; color: rgb(var(--accent)); margin-top: .5rem; padding-top: .45rem; border-top: 1px solid rgb(var(--line) / 0.08); }
   .faculty-contact { padding-top: .4rem; text-align: center; }
 
-  .faculty-main { display: flex; flex-direction: column; }
-  .faculty-tabs { display: flex; border-bottom: 1px solid rgb(var(--line) / var(--line-alpha)); }
-  .tab-btn { padding: .9rem 1.5rem; font-size: .8rem; border: 0; border-right: 1px solid rgb(var(--line) / var(--line-alpha)); cursor: pointer; transition: background .2s ease, color .2s ease; }
-  .tab-panel { padding: 2rem 2.2rem; }
+  .faculty-main { display: block; padding: 2rem 2.2rem; min-width: 0; }
+  .bio-panel p { line-height: 1.8; }
   .inline-gh { color: rgb(var(--accent)); border-bottom: 1px dashed rgb(var(--accent) / 0.55); transition: border-color .2s ease; }
   .inline-gh:hover { border-bottom-style: solid; }
 
@@ -200,7 +185,7 @@ const portraitUrl = `${base}/images/faculty-liuruoze.webp`;
     .faculty-layout { grid-template-columns: 1fr; }
     .faculty-aside { border-right: 0; border-bottom: 1px solid rgb(var(--line) / var(--line-alpha)); align-items: center; }
     .github-card { width: 100%; max-width: 300px; }
-    .tab-panel { padding: 1.5rem; }
+    .faculty-main { padding: 1.5rem; }
   }
   @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr !important; } }
 </style>

@@ -7,6 +7,7 @@ const charter = defineCollection({
     title: z.string(),
     version: z.string(),
     order: z.number().default(0),
+    lang: z.enum(['zh', 'en']).default('zh'),
   }),
 });
 
@@ -23,6 +24,11 @@ const reports = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()).default([]),
     sample: z.boolean().default(false),
+    titleEn: z.string().optional(),
+    summaryEn: z.string().optional(),
+    categoryEn: z.string().optional(),
+    speakerEn: z.string().optional(),
+    tagsEn: z.array(z.string()).default([]),
   }),
 });
 
@@ -40,6 +46,11 @@ const publications = defineCollection({
     bibtex: z.string().optional(),
     tags: z.array(z.string()).default([]),
     order: z.number().default(0),
+    titleEn: z.string().optional(),
+    venueEn: z.string().optional(),
+    typeLabelEn: z.string().optional(),
+    authorsEn: z.string().optional(),
+    noteEn: z.string().optional(),
   }),
 });
 

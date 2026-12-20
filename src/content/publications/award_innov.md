@@ -7,4 +7,8 @@ typeLabel: "大创项目"
 note: "省级 1 项 + 校级 1 项"
 tags: ["大创", "β-VAE", "兵棋对抗", "大语言模型"]
 order: 31
+titleEn: "2 Projects Approved under the 2026 Undergraduate Innovation and Entrepreneurship Training Program"
+venueEn: "Provincial Innovation Training Project “β-VAE-based Opponent Situation Extraction and Intent Prediction for Wargame Scenarios”; University-level Entrepreneurship Practice Project “ClaudeX: An LLM-based Intelligent Multimodal Programming Assistant”"
+typeLabelEn: "Innovation Project"
+noteEn: "1 provincial + 1 university-level"
 ---

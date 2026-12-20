@@ -22,6 +22,11 @@ slidesUrl: ""
 summary: "一句话说明：这篇论文解决什么问题、怎么解决、结论与局限。"
 tags: ["强化学习", "策略优化"]
 sample: false
+# 以下为英文界面可选字段（缺省时英文模式回落到中文）
+titleEn: "English title"
+categoryEn: "Reinforcement Learning"
+summaryEn: "One-sentence summary in English."
+tagsEn: ["Reinforcement Learning", "Policy Optimization"]
 ---
 ```
 
@@ -37,7 +42,9 @@ sample: false
 | `paperUrl` / `slidesUrl` | 否 | 论文原文或讲解材料链接；无则留空或删除该行 |
 | `summary` | 是 | 一句话摘要 |
 | `tags` | 是 | 标签数组，用于筛选 |
-| `sample` | 是 | 真实报告填 `false`；示例填 `true` |
+| `sample` | 是 | 真实报告填 `false`；示例填 `true`。一旦存在至少一条真实报告，示例卡片会自动隐藏 |
+| `titleEn` / `summaryEn` / `categoryEn` / `speakerEn` | 否 | 英文界面文案；缺失时英文模式回落到中文 |
+| `tagsEn` | 否 | 与 `tags` 按位置一一对应的英文标签数组；缺失项回落中文 |
 
 ## 隐私红线
 

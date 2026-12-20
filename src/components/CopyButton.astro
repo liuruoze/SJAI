@@ -2,15 +2,20 @@
 interface Props { text: string; label?: string; class?: string; }
 const { text, label = 'Copy', class: cls = '' } = Astro.props;
 ---
-<button class={`copy-btn mono ${cls}`} data-copy={text} title="复制到剪贴板" style="cursor:pointer">
+<button class={`copy-btn mono ${cls}`} data-copy={text} title="复制到剪贴板 / Copy to clipboard" style="cursor:pointer">
   {label}
 </button>
 <script>
   import { copyText, showToast } from '../scripts/clipboard';
+  const isEn = () => document.documentElement.dataset.lang === 'en';
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const ok = await copyText((btn as HTMLElement).dataset.copy || '');
-      showToast(ok ? '已复制到剪贴板' : '复制失败，请手动选择文本');
+      showToast(
+        ok
+          ? (isEn() ? 'Copied to clipboard' : '已复制到剪贴板')
+          : (isEn() ? 'Copy failed — please select the text manually' : '复制失败，请手动选择文本')
+      );
     });
   });
 </script>

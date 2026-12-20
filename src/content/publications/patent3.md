@@ -7,4 +7,8 @@ typeLabel: "发明专利 · 已授权"
 note: "指导教师获授权 3 项；另有在研申请若干"
 tags: ["发明专利", "已授权", "在研"]
 order: 9
+titleEn: "3 Granted National Invention Patents (including pending applications on LLM code repair and game visual detection)"
+venueEn: "China National Intellectual Property Administration"
+typeLabelEn: "Invention Patent · Granted"
+noteEn: "3 patents granted to the advisor; additional applications in progress"
 ---

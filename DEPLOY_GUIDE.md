@@ -80,6 +80,15 @@ ssh user@host "cd /srv/sjai-web && docker compose down"
 
 ---
 
+## 双语（i18n）约定
+
+- **静态文案**：同一元素并排放 `.i18n-zh` 与 `.i18n-en` 两个子元素；`<html data-lang="en">` 时 CSS 只显示 `.i18n-en`。语言选择保存在 `localStorage('sjai-lang')`。
+- **页面标题 / 描述**：`BaseLayout` 支持 `titleEn`、`descriptionEn`，切换语言时同步 `document.title` 与 `meta[name=description]`（中文为默认，缺失英文时回落中文）。
+- **内容集合**（`publications`、`reports`）：可选英文字段 `titleEn`、`venueEn`、`typeLabelEn`、`authorsEn`、`noteEn`、`summaryEn`、`categoryEn`、`speakerEn`、`tagsEn`，英文界面缺失时回落中文。
+- **公开章程**：`src/content/charter/public.en.md` 为英文参考译本（`lang: en`），页面顶部注明「以中文文本为准，英文参考」；修改中文正文时请同步更新英文译本。
+- **搜索**：Pagefind 索引中的 URL 是站点根相对路径，`SearchDialog` 会按 `import.meta.env.BASE_URL` 自动补子路径前缀（`/SJAI/` 或 `/`），因此两套 `SITE_BASE` 的搜索结果都能正确跳转。
+- 构建脚本 `npm run build`（`astro build && pagefind --site dist`）在两套 `SITE_BASE` 下通用，无需额外参数。
+
 ## 内容维护
 
 - 新增报告：见 `HOW_TO_ADD_REPORT.md`。

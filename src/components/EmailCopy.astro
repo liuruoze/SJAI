@@ -3,11 +3,12 @@ interface Props { user: string; domain: string; label?: string; }
 const { user, domain } = Astro.props;
 ---
 <!-- 邮箱不明文出现在 DOM，运行时由 JS 从 data 属性拼接；无 mailto 链接 -->
-<button class="email-copy" data-user={user} data-domain={domain} title="点击复制邮箱">
-  <span class="email-text mono">[ 点击显示并复制邮箱 ]</span>
+<button class="email-copy" data-user={user} data-domain={domain} title="点击复制邮箱 / Click to copy email">
+  <span class="email-text mono"><span class="i18n-zh">[ 点击显示并复制邮箱 ]</span><span class="i18n-en">[ Click to reveal &amp; copy email ]</span></span>
 </button>
 <script>
   import { copyText, showToast } from '../scripts/clipboard';
+  const isEn = () => document.documentElement.dataset.lang === 'en';
   document.querySelectorAll('.email-copy').forEach((btn) => {
     const el = btn as HTMLElement;
     const email = `${el.dataset.user || ''}@${el.dataset.domain || ''}`;
@@ -18,7 +19,11 @@ const { user, domain } = Astro.props;
     el.addEventListener('click', async () => {
       reveal();
       const ok = await copyText(email);
-      showToast(ok ? `邮箱已复制：${email}` : '已显示，请手动复制');
+      showToast(
+        ok
+          ? (isEn() ? `Email copied: ${email}` : `邮箱已复制：${email}`)
+          : (isEn() ? 'Shown — please copy it manually' : '已显示，请手动复制')
+      );
     });
   });
 </script>

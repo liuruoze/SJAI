@@ -12,6 +12,37 @@ const ip = all.filter((p) => p.data.type === 'patent' || p.data.type === 'softwa
 const grow = all.filter((p) => p.data.type === 'award');
 const tags = [...new Set(all.flatMap((p) => p.data.tags))].slice(0, 14);
 const destinations = ['NVIDIA (US HQ)', 'Microsoft China', 'Tencent', 'Alibaba', 'Huawei'];
+const TAG_EN: Record<string, string> = {
+  '兵棋对抗': 'Wargame',
+  '对手建模': 'Opponent Modeling',
+  '强化学习': 'Reinforcement Learning',
+  '协同注意力': 'Co-attention',
+  '自编码器': 'Autoencoder',
+  '高维状态': 'High-Dim State',
+  '深度强化学习': 'Deep RL',
+  '控制优化': 'Control Optimization',
+  '水库调度': 'Reservoir Dispatch',
+  '多智能体': 'Multi-Agent',
+  '价值函数分解': 'Value Factorization',
+  '合作发表': 'Co-authored',
+  '创新大赛': 'Innovation Contest',
+  '多模态': 'Multimodal',
+  '视觉检测': 'Visual Detection',
+  '大创': 'Innovation Project',
+  '大语言模型': 'LLM',
+  '教学竞赛': 'Teaching Contest',
+  '人工智能导论': 'Intro to AI',
+  '课程建设': 'Curriculum',
+  '毕业设计': 'Thesis',
+  '校级优秀': 'University-Level Honors',
+  '省优推荐': 'Provincial Nomination',
+  '发明专利': 'Invention Patent',
+  '智能合约': 'Smart Contract',
+  '字节码保护': 'Bytecode Protection',
+  '已授权': 'Granted',
+  '在研': 'In Progress',
+  '软件著作权': 'Software Copyright',
+};
 
 const flagshipGallery = [
   {
@@ -53,10 +84,18 @@ const flagshipGallery = [
   },
 ];
 ---
-<BaseLayout title="研究成果" description="SJAI 近年代表性论文、发明专利与软著、学生科研与竞赛产出、成员去向。">
+<BaseLayout
+  title="研究成果"
+  titleEn="Research Outcomes"
+  description="SJAI 近年代表性论文、发明专利与软著、学生科研与竞赛产出、成员去向。"
+  descriptionEn="Representative papers, invention patents and software copyrights, student research and competition outcomes, and alumni destinations of SJAI."
+>
 
   <section class="wrap section" style="padding-bottom:2rem">
-    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">ACHIEVEMENTS / 研究成果</div>
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">
+      <span class="i18n-zh">ACHIEVEMENTS / 研究成果</span>
+      <span class="i18n-en">ACHIEVEMENTS / RESEARCH</span>
+    </div>
     <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">
       <span class="i18n-zh">以真实产出为训练成效</span>
       <span class="i18n-en">Research Outcomes &amp; Publications</span>
@@ -104,7 +143,12 @@ const flagshipGallery = [
   <section class="wrap" style="padding-bottom:1.5rem">
     <div style="display:flex;gap:.5rem;flex-wrap:wrap" id="tagbar">
       <button class="tag-filter badge badge-accent mono" data-tag="all">ALL</button>
-      {tags.map((t) => <button class="tag-filter badge mono" data-tag={t}>{t}</button>)}
+      {tags.map((t) => (
+        <button class="tag-filter badge mono" data-tag={t}>
+          <span class="i18n-zh">{t}</span>
+          <span class="i18n-en">{TAG_EN[t] || t}</span>
+        </button>
+      ))}
     </div>
   </section>
 
@@ -118,13 +162,26 @@ const flagshipGallery = [
       {papers.map((p) => (
         <article class="card pub-item" data-tags={p.data.tags.join(',')} style="padding:1.5rem">
           <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-            <span class="badge badge-accent mono">{p.data.typeLabel}</span>
+            <span class="badge badge-accent mono">
+              <span class="i18n-zh">{p.data.typeLabel}</span>
+              <span class="i18n-en">{p.data.typeLabelEn || p.data.typeLabel}</span>
+            </span>
             <span class="mono muted" style="font-size:.72rem">{p.data.year}</span>
           </div>
           <h3 style="font-size:1.05rem;font-weight:600;margin:.9rem 0 .4rem;line-height:1.45">{p.data.title}</h3>
           <div class="mono accent" style="font-size:.78rem">{p.data.venue}</div>
-          {p.data.authors && <div class="muted" style="font-size:.82rem;margin-top:.5rem">{p.data.authors}</div>}
-          {p.data.note && <div class="muted mono" style="font-size:.7rem;margin-top:.35rem">[{p.data.note}]</div>}
+          {p.data.authors && (
+            <div class="muted" style="font-size:.82rem;margin-top:.5rem">
+              <span class="i18n-zh">{p.data.authors}</span>
+              <span class="i18n-en">{p.data.authorsEn || p.data.authors}</span>
+            </div>
+          )}
+          {p.data.note && (
+            <div class="muted mono" style="font-size:.7rem;margin-top:.35rem">
+              <span class="i18n-zh">[{p.data.note}]</span>
+              <span class="i18n-en">[{p.data.noteEn || p.data.note}]</span>
+            </div>
+          )}
           {p.data.bibtex && (
             <div style="margin-top:1rem;display:flex;align-items:center;gap:.7rem">
               <CopyButton text={p.data.bibtex} label="Copy BibTeX" class="badge mono" />
@@ -146,10 +203,24 @@ const flagshipGallery = [
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem" class="two-col">
       {ip.map((p) => (
         <article class="card pub-item" data-tags={p.data.tags.join(',')} style="padding:1.4rem">
-          <span class="badge mono">{p.data.typeLabel}</span>
-          <h3 style="font-size:.98rem;font-weight:600;margin:.8rem 0 .4rem;line-height:1.45">{p.data.title}</h3>
-          <div class="mono accent" style="font-size:.75rem">{p.data.venue}</div>
-          {p.data.note && <div class="muted" style="font-size:.8rem;margin-top:.4rem">{p.data.note}</div>}
+          <span class="badge mono">
+            <span class="i18n-zh">{p.data.typeLabel}</span>
+            <span class="i18n-en">{p.data.typeLabelEn || p.data.typeLabel}</span>
+          </span>
+          <h3 style="font-size:.98rem;font-weight:600;margin:.8rem 0 .4rem;line-height:1.45">
+            <span class="i18n-zh">{p.data.title}</span>
+            <span class="i18n-en">{p.data.titleEn || p.data.title}</span>
+          </h3>
+          <div class="mono accent" style="font-size:.75rem">
+            <span class="i18n-zh">{p.data.venue}</span>
+            <span class="i18n-en">{p.data.venueEn || p.data.venue}</span>
+          </div>
+          {p.data.note && (
+            <div class="muted" style="font-size:.8rem;margin-top:.4rem">
+              <span class="i18n-zh">{p.data.note}</span>
+              <span class="i18n-en">{p.data.noteEn || p.data.note}</span>
+            </div>
+          )}
         </article>
       ))}
     </div>
@@ -165,11 +236,20 @@ const flagshipGallery = [
       {grow.map((p) => (
         <article class="card pub-item" data-tags={p.data.tags.join(',')} style="padding:1.5rem">
           <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-            <span class="badge mono">{p.data.typeLabel}</span>
+            <span class="badge mono">
+              <span class="i18n-zh">{p.data.typeLabel}</span>
+              <span class="i18n-en">{p.data.typeLabelEn || p.data.typeLabel}</span>
+            </span>
             <span class="mono muted" style="font-size:.72rem">{p.data.year}</span>
           </div>
-          <h3 style="font-size:1.02rem;font-weight:600;margin:.8rem 0 .4rem">{p.data.title}</h3>
-          <div class="muted" style="font-size:.86rem">{p.data.venue}</div>
+          <h3 style="font-size:1.02rem;font-weight:600;margin:.8rem 0 .4rem">
+            <span class="i18n-zh">{p.data.title}</span>
+            <span class="i18n-en">{p.data.titleEn || p.data.title}</span>
+          </h3>
+          <div class="muted" style="font-size:.86rem">
+            <span class="i18n-zh">{p.data.venue}</span>
+            <span class="i18n-en">{p.data.venueEn || p.data.venue}</span>
+          </div>
         </article>
       ))}
     </div>

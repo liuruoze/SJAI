@@ -9,15 +9,6 @@ function active(p: string) {
   if (p === '/') return path === base || path === base.replace(/\/$/, '') + '/';
   return path.startsWith(base.replace(/\/$/, '') + p);
 }
-const enMap: Record<string, string> = {
-  '/': 'Home',
-  '/about': 'About',
-  '/program': 'Program',
-  '/achievements': 'Research',
-  '/reports': 'Reports',
-  '/charter': 'Charter',
-  '/join': 'Join',
-};
 ---
 <header class="site-header">
   <div class="wrap header-inner">
@@ -37,11 +28,11 @@ const enMap: Record<string, string> = {
       <span class="brand-sub mono">AI RESEARCH</span>
     </a>
 
-    <nav class="desktop-nav" aria-label="主导航">
+    <nav class="desktop-nav" aria-label="主导航 / Main navigation">
       {NAV.map((n) => (
         <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>
           <span class="i18n-zh">{n.label}</span>
-          <span class="i18n-en">{enMap[n.href] || n.label}</span>
+          <span class="i18n-en">{n.labelEn}</span>
         </a>
       ))}
     </nav>
@@ -59,14 +50,14 @@ const enMap: Record<string, string> = {
         <span class="i18n-en">中</span>
       </button>
       <ThemeToggle />
-      <button id="menu-toggle" class="btn btn-ghost menu-btn" aria-label="菜单">☰</button>
+      <button id="menu-toggle" class="btn btn-ghost menu-btn" aria-label="菜单 / Menu" aria-expanded="false">☰</button>
     </div>
   </div>
-  <nav id="mobile-nav" class="wrap mobile-nav" aria-label="移动端导航">
+  <nav id="mobile-nav" class="wrap mobile-nav" aria-label="移动端导航 / Mobile navigation">
     {NAV.map((n) => (
       <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>
         <span class="i18n-zh">{n.label}</span>
-        <span class="i18n-en">{enMap[n.href] || n.label}</span>
+        <span class="i18n-en">{n.labelEn}</span>
       </a>
     ))}
   </nav>
@@ -74,7 +65,11 @@ const enMap: Record<string, string> = {
 <script>
   const t = document.getElementById('menu-toggle');
   const m = document.getElementById('mobile-nav');
-  t?.addEventListener('click', () => { if (m) m.classList.toggle('open'); });
+  t?.addEventListener('click', () => {
+    if (!m) return;
+    const open = m.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
 
   const langBtn = document.getElementById('lang-toggle');
   langBtn?.addEventListener('click', () => {

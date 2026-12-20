@@ -8,7 +8,8 @@ const projects = [
     no: '01',
     tabZh: 'mini-AlphaStar',
     tabEn: 'mini-AlphaStar',
-    tag: 'IEEE ToG 2024 · JAIR 2022',
+    tagZh: 'IEEE ToG 2024 · JAIR 2022',
+    tagEn: 'IEEE ToG 2024 · JAIR 2022',
     titleZh: 'mini-AlphaStar 与 AlphaStar 深度剖析',
     titleEn: 'mini-AlphaStar & Revisiting of AlphaStar',
     paperTitle: 'Revisiting of AlphaStar (IEEE ToG 2024)',
@@ -40,7 +41,8 @@ const projects = [
     no: '02',
     tabZh: 'HierNet-SC2',
     tabEn: 'HierNet-SC2',
-    tag: 'JAIR 2022 · AAAI 2019',
+    tagZh: 'JAIR 2022 · AAAI 2019',
+    tagEn: 'JAIR 2022 · AAAI 2019',
     titleZh: '多级分层网络与宏动作自动提取',
     titleEn: 'HierNet-SC2: Hierarchical RL & Macro-Actions',
     paperTitle: 'On Efficient Reinforcement Learning for Full-length Game of StarCraft II (JAIR 2022)',
@@ -72,7 +74,8 @@ const projects = [
     no: '03',
     tabZh: 'Thought-Game',
     tabEn: 'Thought-Game',
-    tag: 'IEEE ToG 2022',
+    tagZh: 'IEEE ToG 2022',
+    tagEn: 'IEEE ToG 2022',
     titleZh: '抽象前向模型（Thought-Game）与 XfrNet',
     titleEn: 'Thought-Game Abstract Models & XfrNet',
     paperTitle: 'Efficient Reinforcement Learning for StarCraft by Abstract Forward Models and Transfer Learning (IEEE ToG 2022)',
@@ -104,7 +107,8 @@ const projects = [
     no: '04',
     tabZh: '现实复杂决策',
     tabEn: 'Real-World AI',
-    tag: 'ICARCE 2026 · AMMCS 2025 · 软著',
+    tagZh: 'ICARCE 2026 · AMMCS 2025 · 软著',
+    tagEn: 'ICARCE 2026 · AMMCS 2025 · Software Copyright',
     titleZh: '从博弈游戏走向真实世界决策',
     titleEn: 'From Game AI to Real-World Decision-Making',
     paperTitle: 'Wargame Tactical AI & Reservoir Operation Optimization (ICARCE 2026 / AMMCS 2025)',
@@ -155,7 +159,7 @@ const projects = [
         >
           <div class="step-meta">
             <span class="mono accent step-no">{p.no}</span>
-            <span class="step-tag mono">{p.tag}</span>
+            <span class="step-tag mono"><span class="i18n-zh">{p.tagZh}</span><span class="i18n-en">{p.tagEn}</span></span>
           </div>
 
           <h3 class="step-title">
@@ -237,7 +241,7 @@ const projects = [
     <!-- 右侧：DeepMind 风格 Sticky 悬浮视窗 + 顶部动态切换标签栏 -->
     <div class="showcase-sticky-col">
       <div class="sticky-stage">
-        <div class="stage-tabs" role="tablist" aria-label="代表性研究切换">
+        <div class="stage-tabs" role="tablist" aria-label="代表性研究切换 / Switch featured research">
           {projects.map((p, idx) => (
             <button
               type="button"
@@ -270,7 +274,7 @@ const projects = [
 
               <div class="slide-scrim" aria-hidden="true"></div>
 
-              <div class="mode-switch" role="group" aria-label="切换实景与架构图">
+              <div class="mode-switch" role="group" aria-label="切换实景与架构图 / Switch photo &amp; architecture">
                 <button type="button" class="mode-btn mono is-on" data-set-mode="primary">
                   <span class="i18n-zh">{p.primaryLabelZh}</span>
                   <span class="i18n-en">{p.primaryLabelEn}</span>
@@ -283,7 +287,7 @@ const projects = [
 
               <div class="slide-hud">
                 <div class="hud-top">
-                  <span class="mono accent hud-badge">{p.tag}</span>
+                  <span class="mono accent hud-badge"><span class="i18n-zh">{p.tagZh}</span><span class="i18n-en">{p.tagEn}</span></span>
                   <span class="mono muted hud-counter">{p.no} / 04</span>
                 </div>
                 <p

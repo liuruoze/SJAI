@@ -1,11 +1,47 @@
 ---
 const steps = [
-  { code: '01', stage: 'ADMISSION', title: '报名与初评', desc: '投递简历，五维度材料初评（动机 / 基础 / 自驱力 / 表达 / 方向匹配）。', highlight: false },
-  { code: '02', stage: 'INTERVIEW', title: '线上面试', desc: '10–15 分钟，不考算法题；只看为什么想做、基础到哪、能不能坚持。', highlight: false },
-  { code: '03', stage: 'PROBATION', title: '第一学期试读', desc: '第一学期为试读期，完成第一次正式学术报告后转为正式成员。', highlight: false },
-  { code: '04', stage: 'SEMINAR', title: '研讨班（常规组）', desc: '双周论文研讨会，轮流报告，完成 ≥2 次正式报告获成员资格认定。', highlight: false },
-  { code: '05', stage: 'DRSL CORE', title: 'DRSL 深造组', desc: '8–12 人小规模精英培养，双周另有组会，以真实科研产出为核心。', highlight: true },
-  { code: '06', stage: 'OUTPUT', title: '四维成果闭环', desc: '论文 / 发明专利 / 软件著作权 / 毕业设计，一项工作协同推进。', highlight: true },
+  {
+    code: '01', stage: 'ADMISSION',
+    title: '报名与初评', titleEn: 'Application & Initial Review',
+    desc: '投递简历，五维度材料初评（动机 / 基础 / 自驱力 / 表达 / 方向匹配）。',
+    descEn: 'Submit your CV; materials are reviewed on five dimensions (motivation, foundation, self-drive, communication, and direction fit).',
+    highlight: false,
+  },
+  {
+    code: '02', stage: 'INTERVIEW',
+    title: '线上面试', titleEn: 'Online Interview',
+    desc: '10–15 分钟，不考算法题；只看为什么想做、基础到哪、能不能坚持。',
+    descEn: '10–15 minutes, no coding exam — only why you want to do this, where your foundation stands, and whether you can persist.',
+    highlight: false,
+  },
+  {
+    code: '03', stage: 'PROBATION',
+    title: '第一学期试读', titleEn: 'First-Semester Probation',
+    desc: '第一学期为试读期，完成第一次正式学术报告后转为正式成员。',
+    descEn: 'The first semester is a probation period; you become a full member after completing your first formal academic presentation.',
+    highlight: false,
+  },
+  {
+    code: '04', stage: 'SEMINAR',
+    title: '研讨班（常规组）', titleEn: 'Seminar (Regular Track)',
+    desc: '双周论文研讨会，轮流报告，完成 ≥2 次正式报告获成员资格认定。',
+    descEn: 'Bi-weekly paper seminars with rotating presentations; complete at least 2 formal presentations for membership recognition.',
+    highlight: false,
+  },
+  {
+    code: '05', stage: 'DRSL CORE',
+    title: 'DRSL 深造组', titleEn: 'DRSL Research Group',
+    desc: '8–12 人小规模精英培养，双周另有组会，以真实科研产出为核心。',
+    descEn: 'Small-scale elite training with 8–12 members; an additional bi-weekly group meeting centered on real research output.',
+    highlight: true,
+  },
+  {
+    code: '06', stage: 'OUTPUT',
+    title: '四维成果闭环', titleEn: 'Four-Dimensional Output Loop',
+    desc: '论文 / 发明专利 / 软件著作权 / 毕业设计，一项工作协同推进。',
+    descEn: 'Papers, invention patents, software copyrights, and the graduation thesis — advanced together as one body of work.',
+    highlight: true,
+  },
 ];
 ---
 <div class="path-grid">
@@ -16,8 +52,14 @@ const steps = [
         <span class="path-line" aria-hidden="true"></span>
         <span class="mono muted path-stage">{s.stage}</span>
       </div>
-      <div class="path-title">{s.title}</div>
-      <div class="path-desc">{s.desc}</div>
+      <div class="path-title">
+        <span class="i18n-zh">{s.title}</span>
+        <span class="i18n-en">{s.titleEn}</span>
+      </div>
+      <div class="path-desc">
+        <span class="i18n-zh">{s.desc}</span>
+        <span class="i18n-en">{s.descEn}</span>
+      </div>
     </div>
   ))}
 </div>

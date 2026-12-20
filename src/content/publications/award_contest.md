@@ -7,4 +7,8 @@ typeLabel: "学科竞赛"
 note: "校赛决赛二等奖"
 tags: ["创新大赛", "YOLOv12", "多模态", "视觉检测"]
 order: 32
+titleEn: "China International College Students' Innovation Competition (2026) — University Final, Second Prize"
+venueEn: "“Sharp Eyes”: A Real-time Electric-Bike Violation Alert System Based on YOLOv12 and Multimodal Fusion"
+typeLabelEn: "Academic Competition"
+noteEn: "University final, Second Prize"
 ---

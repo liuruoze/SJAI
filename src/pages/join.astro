@@ -4,37 +4,85 @@ import Faq from '../components/Faq.astro';
 import EmailCopy from '../components/EmailCopy.astro';
 import { PROMISES, EMAILS } from '../config/site';
 const steps = [
-  { no: '01', t: '材料初评', d: '动机 / 基础 / 自驱力 / 表达 / 方向匹配五维度评分，确定面试名单。' },
-  { no: '02', t: '线上面试', d: '10–15 分钟，三件事：为什么想做、基础到什么位置、能不能坚持。不考算法题。' },
-  { no: '03', t: '一周内通知', d: '面试结束后一周内以邮件通知本人；初评与面试具体评分不对外公布。' },
-  { no: '04', t: '第一学期试读期', d: '完成第一次正式学术报告后，转为正式成员。' },
-  { no: '05', t: '正式成员', d: '参加研讨班双周论文研讨，完成 ≥2 次正式报告获资格认定。' },
+  {
+    no: '01',
+    t: '材料初评', tEn: 'Initial Review',
+    d: '动机 / 基础 / 自驱力 / 表达 / 方向匹配五维度评分，确定面试名单。',
+    dEn: 'Review materials on five dimensions — motivation, foundation, self-drive, communication, and direction fit — to shortlist interview candidates.',
+  },
+  {
+    no: '02',
+    t: '线上面试', tEn: 'Online Interview',
+    d: '10–15 分钟，三件事：为什么想做、基础到什么位置、能不能坚持。不考算法题。',
+    dEn: '10–15 minutes covering three things: why you want to do this, where your foundation stands, and whether you can persist. No coding exam.',
+  },
+  {
+    no: '03',
+    t: '一周内通知', tEn: 'Decision Within One Week',
+    d: '面试结束后一周内以邮件通知本人；初评与面试具体评分不对外公布。',
+    dEn: 'Applicants are notified by email within one week after the interview; detailed scores from review and interview are not published.',
+  },
+  {
+    no: '04',
+    t: '第一学期试读期', tEn: 'First-Semester Probation',
+    d: '完成第一次正式学术报告后，转为正式成员。',
+    dEn: 'The first semester is a probation period; you become a full member after completing your first formal academic presentation.',
+  },
+  {
+    no: '05',
+    t: '正式成员', tEn: 'Full Membership',
+    d: '参加研讨班双周论文研讨，完成 ≥2 次正式报告获资格认定。',
+    dEn: 'Join the bi-weekly seminar, present papers, and complete at least 2 formal presentations for membership recognition.',
+  },
 ];
 ---
-<BaseLayout title="加入我们与新人指南" description="SJAI 招新对象、选拔流程、四条承诺、旁听制度、新人指南与常见问题。">
+<BaseLayout
+  title="加入我们与新人指南"
+  titleEn="Join Us & Newcomer Guide"
+  description="SJAI 招新对象、选拔流程、四条承诺、旁听制度、新人指南与常见问题。"
+  descriptionEn="SJAI recruitment eligibility, selection process, four commitments, audit policy, newcomer guide, and FAQ."
+>
 
   <section class="wrap section" style="padding-bottom:2rem">
-    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">JOIN SJAI / 加入我们</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">从兴趣出发，走进研究现场</h1>
-    <p style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">
+      <span class="i18n-zh">JOIN SJAI / 加入我们</span>
+      <span class="i18n-en">JOIN SJAI</span>
+    </div>
+    <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">
+      <span class="i18n-zh">从兴趣出发，走进研究现场</span>
+      <span class="i18n-en">Start from Curiosity, Step into Real Research</span>
+    </h1>
+    <p class="i18n-zh" style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
       面向三江学院在读大一新生，每年秋季集中招新，春季视名额补招。不限专业——欢迎计算机、软件工程、智能科学、网络工程、信息安全等专业，也欢迎对 AI 有浓厚兴趣的跨专业同学。
     </p>
+    <p class="i18n-en" style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
+      Open to first-year undergraduates at Sanjiang University. Main recruitment takes place every autumn, with supplementary intake in spring depending on capacity. All majors are welcome — computer science, software engineering, intelligent science, networking, information security, and any other major with a strong interest in AI.
+    </p>
     <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem">
-      <a class="btn btn-primary" href="#apply">提交简历报名 <span class="mono">↗</span></a>
-      <a class="btn btn-ghost" href="#faq">先看看 FAQ <span class="mono">→</span></a>
+      <a class="btn btn-primary" href="#apply"><span class="i18n-zh">提交简历报名</span><span class="i18n-en">Submit Your CV</span> <span class="mono">↗</span></a>
+      <a class="btn btn-ghost" href="#faq"><span class="i18n-zh">先看看 FAQ</span><span class="i18n-en">Read the FAQ First</span> <span class="mono">→</span></a>
     </div>
   </section>
 
   <!-- 四条承诺 -->
   <section class="wrap" style="padding-bottom:2rem">
     <div class="card" style="padding:2rem">
-      <div class="mono accent" style="font-size:.72rem;letter-spacing:.12em;margin-bottom:1.4rem">OUR COMMITMENTS / 四条招生承诺</div>
+      <div class="mono accent" style="font-size:.72rem;letter-spacing:.12em;margin-bottom:1.4rem">
+        <span class="i18n-zh">OUR COMMITMENTS / 四条招生承诺</span>
+        <span class="i18n-en">OUR COMMITMENTS</span>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem" class="promise-grid">
         {PROMISES.map((p) => (
           <div>
             <div class="mono muted" style="font-size:.7rem">{p.no}</div>
-            <div style="font-weight:600;margin:.4rem 0">{p.title}</div>
-            <div class="muted" style="font-size:.82rem">{p.desc}</div>
+            <div style="font-weight:600;margin:.4rem 0">
+              <span class="i18n-zh">{p.title}</span>
+              <span class="i18n-en">{p.titleEn}</span>
+            </div>
+            <div class="muted" style="font-size:.82rem">
+              <span class="i18n-zh">{p.desc}</span>
+              <span class="i18n-en">{p.descEn}</span>
+            </div>
           </div>
         ))}
       </div>
@@ -43,75 +91,131 @@ const steps = [
 
   <!-- 选拔五步 -->
   <section class="wrap" style="padding-bottom:2rem">
-    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">选拔流程 <span class="mono muted" style="font-size:.75rem">/ 5 STEPS</span></h2>
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">
+      <span class="i18n-zh">选拔流程</span>
+      <span class="i18n-en">Selection Process</span>
+      <span class="mono muted" style="font-size:.75rem"> / 5 STEPS</span>
+    </h2>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem" class="step-grid">
       {steps.map((s) => (
         <div class="card" style="padding:1.2rem">
           <div class="mono accent" style="font-size:.7rem">{s.no} / 05</div>
-          <div style="font-weight:600;margin:.5rem 0 .35rem;font-size:.95rem">{s.t}</div>
-          <div class="muted" style="font-size:.8rem">{s.d}</div>
+          <div style="font-weight:600;margin:.5rem 0 .35rem;font-size:.95rem">
+            <span class="i18n-zh">{s.t}</span>
+            <span class="i18n-en">{s.tEn}</span>
+          </div>
+          <div class="muted" style="font-size:.8rem">
+            <span class="i18n-zh">{s.d}</span>
+            <span class="i18n-en">{s.dEn}</span>
+          </div>
         </div>
       ))}
     </div>
     <div class="card" style="padding:1.2rem 1.5rem;margin-top:.9rem;border-color:rgb(var(--accent)/.3)">
-      <span class="mono accent" style="font-size:.75rem">旁听制度 / AUDIT</span>
-      <p class="muted" style="font-size:.88rem;margin:.5rem 0 0">
+      <span class="mono accent" style="font-size:.75rem">
+        <span class="i18n-zh">旁听制度 / AUDIT</span>
+        <span class="i18n-en">AUDIT POLICY</span>
+      </span>
+      <p class="muted i18n-zh" style="font-size:.88rem;margin:.5rem 0 0">
         尚未报名或当年未被录取的学生，可申请旁听一至两次活动，旁听后自行决定是否报名。旁听不占正式名额，也不计入成员资格。
+      </p>
+      <p class="muted i18n-en" style="font-size:.88rem;margin:.5rem 0 0">
+        Students who have not yet applied or were not admitted this year may request to audit one or two sessions, then decide whether to apply. Auditing does not occupy a formal place and does not count toward membership.
       </p>
     </div>
   </section>
 
   <!-- 报名 -->
   <section class="wrap" id="apply" style="padding-bottom:2rem;scroll-margin-top:5rem">
-    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">报名方式 <span class="mono muted" style="font-size:.75rem">/ APPLY</span></h2>
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">
+      <span class="i18n-zh">报名方式</span>
+      <span class="i18n-en">How to Apply</span>
+      <span class="mono muted" style="font-size:.75rem"> / APPLY</span>
+    </h2>
     <div class="card" style="padding:1.8rem">
-      <p style="color:rgb(var(--fg)/.9);margin-top:0">提交个人简历一份（姓名、学号、班级、联系方式、感兴趣方向，及已有项目/作品/开源仓库链接如有），发送至报名邮箱。</p>
+      <p class="i18n-zh" style="color:rgb(var(--fg)/.9);margin-top:0">提交个人简历一份（姓名、学号、班级、联系方式、感兴趣方向，及已有项目/作品/开源仓库链接如有），发送至报名邮箱。</p>
+      <p class="i18n-en" style="color:rgb(var(--fg)/.9);margin-top:0">Submit a CV (name, student ID, class, contact information, research interests, and links to any projects, works, or open-source repositories, if any) by email to the application address below.</p>
       <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.2rem">
         {EMAILS.map((e) => (
           <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
-            <span class="mono muted" style="font-size:.7rem;min-width:80px">{e.label}</span>
+            <span class="mono muted" style="font-size:.7rem;min-width:80px">
+              <span class="i18n-zh">{e.label}</span>
+              <span class="i18n-en">{e.labelEn}</span>
+            </span>
             <EmailCopy user={e.user} domain={e.domain} />
           </div>
         ))}
       </div>
-      <p class="mono muted" style="font-size:.74rem;margin-top:1.2rem">DEADLINE: 以当年招新公告为准 · 邮箱点击即可复制（防爬虫拼接）</p>
+      <p class="mono muted" style="font-size:.74rem;margin-top:1.2rem">
+        <span class="i18n-zh">DEADLINE: 以当年招新公告为准 · 邮箱点击即可复制（防爬虫拼接）</span>
+        <span class="i18n-en">DEADLINE: as announced in the current year's recruitment notice · click the email to copy (assembled by JS to deter crawlers)</span>
+      </p>
     </div>
   </section>
 
   <!-- 新人指南 -->
   <section class="wrap" style="padding-bottom:2rem">
-    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">新人指南 <span class="mono muted" style="font-size:.75rem">/ HOW TO READ A PAPER</span></h2>
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">
+      <span class="i18n-zh">新人指南</span>
+      <span class="i18n-en">Newcomer Guide</span>
+      <span class="mono muted" style="font-size:.75rem"> / HOW TO READ A PAPER</span>
+    </h2>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem" class="guide-grid">
       <div class="card" style="padding:1.4rem">
         <div class="mono accent" style="font-size:.7rem">PASS 1 · 5–10 MIN</div>
-        <div style="font-weight:600;margin:.5rem 0">快速扫读</div>
-        <p class="muted" style="font-size:.84rem">标题、摘要、引言、章节标题、结论、参考文献。回答 5C：Category / Context / Correctness / Contributions / Clarity。</p>
+        <div style="font-weight:600;margin:.5rem 0">
+          <span class="i18n-zh">快速扫读</span>
+          <span class="i18n-en">Quick Scan</span>
+        </div>
+        <p class="muted i18n-zh" style="font-size:.84rem">标题、摘要、引言、章节标题、结论、参考文献。回答 5C：Category / Context / Correctness / Contributions / Clarity。</p>
+        <p class="muted i18n-en" style="font-size:.84rem">Title, abstract, introduction, section headings, conclusion, references. Answer the 5Cs: Category, Context, Correctness, Contributions, Clarity.</p>
       </div>
       <div class="card" style="padding:1.4rem">
         <div class="mono accent" style="font-size:.7rem">PASS 2 · MAINLINE</div>
-        <div style="font-weight:600;margin:.5rem 0">抓主线</div>
-        <p class="muted" style="font-size:.84rem">认真读主线，跳过证明细节。重点看图表、实验设置、结果是否清楚、引用了哪些关键工作。</p>
+        <div style="font-weight:600;margin:.5rem 0">
+          <span class="i18n-zh">抓主线</span>
+          <span class="i18n-en">Follow the Mainline</span>
+        </div>
+        <p class="muted i18n-zh" style="font-size:.84rem">认真读主线，跳过证明细节。重点看图表、实验设置、结果是否清楚、引用了哪些关键工作。</p>
+        <p class="muted i18n-en" style="font-size:.84rem">Read the main storyline carefully and skip proof details. Focus on figures and tables, experimental setup, whether results are clear, and which key prior works are cited.</p>
       </div>
       <div class="card" style="padding:1.4rem">
         <div class="mono accent" style="font-size:.7rem">PASS 3 · DEEP</div>
-        <div style="font-weight:600;margin:.5rem 0">深度理解</div>
-        <p class="muted" style="font-size:.84rem">像复现一样重建思路，检查假设、方法、创新点与漏洞；用 reviewer 视角追问 missing baseline 与评价偏差。</p>
+        <div style="font-weight:600;margin:.5rem 0">
+          <span class="i18n-zh">深度理解</span>
+          <span class="i18n-en">Deep Understanding</span>
+        </div>
+        <p class="muted i18n-zh" style="font-size:.84rem">像复现一样重建思路，检查假设、方法、创新点与漏洞；用 reviewer 视角追问 missing baseline 与评价偏差。</p>
+        <p class="muted i18n-en" style="font-size:.84rem">Rebuild the reasoning as if reproducing the work; check assumptions, methods, novelty, and flaws; ask from a reviewer's perspective about missing baselines and evaluation bias.</p>
       </div>
     </div>
     <div class="card" style="padding:1.5rem;margin-top:.9rem">
-      <div class="mono accent" style="font-size:.72rem;letter-spacing:.1em;margin-bottom:.8rem">报告自查清单 / CHECKLIST</div>
-      <ul class="muted" style="font-size:.88rem;padding-left:1.2rem;margin:0">
+      <div class="mono accent" style="font-size:.72rem;letter-spacing:.1em;margin-bottom:.8rem">
+        <span class="i18n-zh">报告自查清单 / CHECKLIST</span>
+        <span class="i18n-en">PRESENTATION CHECKLIST</span>
+      </div>
+      <ul class="muted i18n-zh" style="font-size:.88rem;padding-left:1.2rem;margin:0">
         <li>页数与字数少、图表多；公式 ≤ 2–3 个且逐个解释变量</li>
         <li>讲清问题、方法、结论与局限</li>
         <li>提前阅读全文，能回答基本提问</li>
         <li>AI 可辅助压缩信息，但不能替你判断论文是否重要、可信</li>
+      </ul>
+      <ul class="muted i18n-en" style="font-size:.88rem;padding-left:1.2rem;margin:0">
+        <li>Few pages and words, many figures and tables; at most 2–3 equations, each variable explained</li>
+        <li>Make the problem, method, conclusions, and limitations clear</li>
+        <li>Read the full paper in advance and be able to answer basic questions</li>
+        <li>AI can help compress information, but it cannot judge for you whether a paper is important or credible</li>
       </ul>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="wrap" id="faq" style="padding-bottom:2rem;scroll-margin-top:5rem">
-    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">常见问题 <span class="mono muted" style="font-size:.75rem">/ FAQ</span></h2>
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">
+      <span class="i18n-zh">常见问题</span>
+      <span class="i18n-en">FAQ</span>
+      <span class="mono muted" style="font-size:.75rem"> / FAQ</span>
+    </h2>
     <div class="card" style="padding:1rem 1.5rem"><Faq /></div>
   </section>
 

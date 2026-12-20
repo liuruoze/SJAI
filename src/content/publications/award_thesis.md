@@ -7,4 +7,8 @@ typeLabel: "人才培养"
 note: "本科毕业设计成果"
 tags: ["毕业设计", "校级优秀", "省优推荐"]
 order: 30
+titleEn: "2026 Outstanding Undergraduate Graduation Theses"
+venueEn: "1 university-level outstanding thesis (nominated for Jiangsu Provincial Outstanding Thesis) · 1 college-level outstanding thesis"
+typeLabelEn: "Student Development"
+noteEn: "Undergraduate thesis outcomes"
 ---

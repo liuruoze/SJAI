@@ -1,80 +1,178 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PathTimeline from '../components/PathTimeline.astro';
+
+const tiers = [
+  {
+    tagZh: '常规组 / SEMINAR',
+    tagEn: 'REGULAR TRACK / SEMINAR',
+    titleZh: '研讨班',
+    titleEn: 'Seminar',
+    itemsZh: [
+      '全体成员参加，双周一次论文研讨会',
+      '轮流报告，一学年内每人至少一次正式报告机会',
+      '完成 ≥2 次完整正式报告，获成员资格认定',
+      '科班选近三年热点论文，非科班选经典论文',
+    ],
+    itemsEn: [
+      'Open to all members; a paper seminar every two weeks',
+      'Rotating presentations — everyone gets at least one formal presentation per academic year',
+      'Complete at least 2 full formal presentations to be recognized as a member',
+      'CS majors choose recent hot papers from the last three years; non-CS majors choose classic papers',
+    ],
+  },
+  {
+    tagZh: '深造组 / DRSL',
+    tagEn: 'ADVANCED TRACK / DRSL',
+    titleZh: 'DRSL 研究组',
+    titleEn: 'DRSL Research Group',
+    itemsZh: [
+      '8–12 人小规模精英培养',
+      '双周另有一次组会，每周都有活动',
+      '以真实科研产出为训练成效标志，不以参与时长计',
+      '论文 / 专利 / 软著 / 优秀毕设为成果认定依据',
+    ],
+    itemsEn: [
+      'Small-scale elite training with 8–12 members',
+      'An additional bi-weekly group meeting — activities every week',
+      'Real research output is the yardstick of training, not time spent',
+      'Papers, patents, software copyrights, and outstanding theses count as outcomes',
+    ],
+  },
+];
+
+const blocks = [
+  {
+    tagZh: 'REPORT STANDARD / 报告硬标准',
+    tagEn: 'REPORT STANDARD',
+    itemsZh: [
+      '页数与字数要少，图表要多',
+      '公式最多 2–3 个，每个变量都要解释含义',
+      '讲清三件事：问题、方法、结论与局限',
+      '提前阅读全文，能回答基本提问',
+    ],
+    itemsEn: [
+      'Minimal page and word count; rich in figures and tables',
+      'At most 2–3 equations, with the meaning of every variable explained',
+      'Make three things clear: the problem, the method, and conclusions with limitations',
+      'Read the full paper in advance and be able to answer basic questions',
+    ],
+  },
+  {
+    tagZh: 'RHYTHM / 时间节奏',
+    tagEn: 'RHYTHM',
+    itemsZh: [
+      '常规组双周研讨会；DRSL 组双周组会',
+      '寒暑假约一半时间线上（腾讯会议）持续运行',
+      '建议投入：学期每两周约 20 小时，寒暑假约 40 小时',
+      '暂停期：春节、国庆、期末考试周、开学第一周',
+    ],
+    itemsEn: [
+      'Regular track: bi-weekly seminars; DRSL: bi-weekly group meetings',
+      'Winter and summer breaks run online (Tencent Meeting) for about half of the break',
+      'Suggested commitment: ~20 hours per two weeks in term, ~40 hours per two weeks during breaks',
+      'Pause periods: Spring Festival, National Day, final exam weeks, first week of the semester',
+    ],
+  },
+  {
+    tagZh: 'DISCIPLINE / 纪律',
+    tagEn: 'DISCIPLINE',
+    itemsZh: [
+      '提前准备、按时出席；请假不设门槛，说明即可',
+      '连续三次未请假缺席视同自动放弃成员资格',
+      '遵守学术诚信，组内未发表内容不得外传',
+    ],
+    itemsEn: [
+      'Prepare in advance and attend on time; leave requests are unrestricted — just explain',
+      'Three consecutive unexcused absences count as automatic relinquishment of membership',
+      'Follow academic integrity; unpublished group content must not be shared externally',
+    ],
+  },
+  {
+    tagZh: 'EXIT / 退出',
+    tagEn: 'EXIT',
+    itemsZh: [
+      '提前四周以书面形式告知指导教师',
+      '完成报告材料、实验代码、数据与阶段成果交接',
+      '退出不设惩罚，不记入档案，不影响后续联系与推荐',
+    ],
+    itemsEn: [
+      'Notify the faculty advisor in writing at least four weeks in advance',
+      'Hand over presentation materials, experiment code, data, and interim results',
+      'Withdrawal carries no penalty, is not recorded in any file, and does not affect future contact or recommendations',
+    ],
+  },
+];
 ---
-<BaseLayout title="培养体系" description="研讨班与 DRSL 两级流动架构、报告硬标准、时间节奏、纪律与退出。">
+<BaseLayout
+  title="培养体系"
+  titleEn="Training Program"
+  description="研讨班与 DRSL 两级流动架构、报告硬标准、时间节奏、纪律与退出。"
+  descriptionEn="The two-tier Seminar and DRSL structure, presentation standards, schedule, discipline, and withdrawal."
+>
 
   <section class="wrap section" style="padding-bottom:2rem">
-    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">PROGRAM / 培养体系</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">两级流动，以真实产出为标尺</h1>
-    <p style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">
+      <span class="i18n-zh">PROGRAM / 培养体系</span>
+      <span class="i18n-en">PROGRAM / TRAINING PROGRAM</span>
+    </div>
+    <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">
+      <span class="i18n-zh">两级流动，以真实产出为标尺</span>
+      <span class="i18n-en">Two Tiers of Mobility, Measured by Real Output</span>
+    </h1>
+    <p class="i18n-zh" style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
       SJAI 实行两级结构：研讨班（常规组）全体成员参加，以论文研讨与学术表达训练为主；DRSL 研究组（深造组）从研讨班中选拔产生，以真实的科研工作与成果产出为主。两级之间可以流动。
+    </p>
+    <p class="i18n-en" style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
+      SJAI runs a two-tier structure. The Seminar (regular track) is open to all members and focuses on paper discussion and academic presentation training. The DRSL Research Group (advanced track) is selected from Seminar members and focuses on real research work and output. Members may move between the two tiers.
     </p>
   </section>
 
   <section class="wrap two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-    <div class="card" style="padding:1.8rem">
-      <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">常规组 / SEMINAR</div>
-      <h2 style="font-size:1.2rem;font-weight:600;margin:.6rem 0">研讨班</h2>
-      <ul class="muted" style="font-size:.9rem;padding-left:1.2rem">
-        <li>全体成员参加，双周一次论文研讨会</li>
-        <li>轮流报告，一学年内每人至少一次正式报告机会</li>
-        <li>完成 ≥2 次完整正式报告，获成员资格认定</li>
-        <li>科班选近三年热点论文，非科班选经典论文</li>
-      </ul>
-    </div>
-    <div class="card" style="padding:1.8rem">
-      <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">深造组 / DRSL</div>
-      <h2 style="font-size:1.2rem;font-weight:600;margin:.6rem 0">DRSL 研究组</h2>
-      <ul class="muted" style="font-size:.9rem;padding-left:1.2rem">
-        <li>8–12 人小规模精英培养</li>
-        <li>双周另有一次组会，每周都有活动</li>
-        <li>以真实科研产出为训练成效标志，不以参与时长计</li>
-        <li>论文 / 专利 / 软著 / 优秀毕设为成果认定依据</li>
-      </ul>
-    </div>
+    {tiers.map((tier) => (
+      <div class="card" style="padding:1.8rem">
+        <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">
+          <span class="i18n-zh">{tier.tagZh}</span>
+          <span class="i18n-en">{tier.tagEn}</span>
+        </div>
+        <h2 style="font-size:1.2rem;font-weight:600;margin:.6rem 0">
+          <span class="i18n-zh">{tier.titleZh}</span>
+          <span class="i18n-en">{tier.titleEn}</span>
+        </h2>
+        <ul class="muted i18n-zh" style="font-size:.9rem;padding-left:1.2rem">
+          {tier.itemsZh.map((it) => <li>{it}</li>)}
+        </ul>
+        <ul class="muted i18n-en" style="font-size:.9rem;padding-left:1.2rem">
+          {tier.itemsEn.map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+    ))}
   </section>
 
   <section class="wrap section">
-    <h2 style="font-size:1.35rem;font-weight:600;margin-bottom:1.4rem">培养路径 <span class="mono accent" style="font-size:.75rem">/ PATHWAY</span></h2>
+    <h2 style="font-size:1.35rem;font-weight:600;margin-bottom:1.4rem">
+      <span class="i18n-zh">培养路径</span>
+      <span class="i18n-en">Training Pathway</span>
+      <span class="mono accent" style="font-size:.75rem"> / PATHWAY</span>
+    </h2>
     <PathTimeline />
   </section>
 
   <section class="wrap two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-    <div class="card" style="padding:1.8rem">
-      <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">REPORT STANDARD / 报告硬标准</div>
-      <ul class="muted" style="font-size:.9rem;padding-left:1.2rem;margin-top:.8rem">
-        <li>页数与字数要少，图表要多</li>
-        <li>公式最多 2–3 个，每个变量都要解释含义</li>
-        <li>讲清三件事：问题、方法、结论与局限</li>
-        <li>提前阅读全文，能回答基本提问</li>
-      </ul>
-    </div>
-    <div class="card" style="padding:1.8rem">
-      <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">RHYTHM / 时间节奏</div>
-      <ul class="muted" style="font-size:.9rem;padding-left:1.2rem;margin-top:.8rem">
-        <li>常规组双周研讨会；DRSL 组双周组会</li>
-        <li>寒暑假约一半时间线上（腾讯会议）持续运行</li>
-        <li>建议投入：学期每两周约 20 小时，寒暑假约 40 小时</li>
-        <li>暂停期：春节、国庆、期末考试周、开学第一周</li>
-      </ul>
-    </div>
-    <div class="card" style="padding:1.8rem">
-      <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">DISCIPLINE / 纪律</div>
-      <ul class="muted" style="font-size:.9rem;padding-left:1.2rem;margin-top:.8rem">
-        <li>提前准备、按时出席；请假不设门槛，说明即可</li>
-        <li>连续三次未请假缺席视同自动放弃成员资格</li>
-        <li>遵守学术诚信，组内未发表内容不得外传</li>
-      </ul>
-    </div>
-    <div class="card" style="padding:1.8rem">
-      <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">EXIT / 退出</div>
-      <ul class="muted" style="font-size:.9rem;padding-left:1.2rem;margin-top:.8rem">
-        <li>提前四周以书面形式告知指导教师</li>
-        <li>完成报告材料、实验代码、数据与阶段成果交接</li>
-        <li>退出不设惩罚，不记入档案，不影响后续联系与推荐</li>
-      </ul>
-    </div>
+    {blocks.map((block) => (
+      <div class="card" style="padding:1.8rem">
+        <div class="mono accent" style="font-size:.7rem;letter-spacing:.1em">
+          <span class="i18n-zh">{block.tagZh}</span>
+          <span class="i18n-en">{block.tagEn}</span>
+        </div>
+        <ul class="muted i18n-zh" style="font-size:.9rem;padding-left:1.2rem;margin-top:.8rem">
+          {block.itemsZh.map((it) => <li>{it}</li>)}
+        </ul>
+        <ul class="muted i18n-en" style="font-size:.9rem;padding-left:1.2rem;margin-top:.8rem">
+          {block.itemsEn.map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+    ))}
   </section>
 
 </BaseLayout>

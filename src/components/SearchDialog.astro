@@ -1,12 +1,12 @@
-<button id="search-trigger" class="nav-link" style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer">
-  <span aria-hidden="true">⌕</span><span>搜索</span>
-  <span class="mono" style="font-size:.62rem;border:1px solid rgb(var(--line)/.15);border-radius:4px;padding:.05rem .3rem;color:rgb(var(--muted))">⌘K</span>
+<button id="search-trigger" class="nav-link" style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer" aria-label="全站搜索 / Search site">
+  <span aria-hidden="true">⌕</span><span class="i18n-zh">搜索</span><span class="i18n-en">Search</span>
+  <span id="search-kbd" class="mono" style="font-size:.62rem;border:1px solid rgb(var(--line)/.15);border-radius:4px;padding:.05rem .3rem;color:rgb(var(--muted))">⌘K</span>
 </button>
 
-<div id="search-dialog" hidden role="dialog" aria-modal="true" aria-label="全站搜索">
+<div id="search-dialog" hidden role="dialog" aria-modal="true" aria-label="全站搜索 / Search site">
   <div class="search-box">
     <input id="search-input" type="text" placeholder="搜索章程、成果、报告库…" autocomplete="off" />
-    <div id="search-results"><div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">输入关键词开始检索</div></div>
+    <div id="search-results"><div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem"><span class="i18n-zh">输入关键词开始检索</span><span class="i18n-en">Type keywords to start searching</span></div></div>
   </div>
 </div>
 
@@ -18,8 +18,35 @@
     const trigger = document.getElementById('search-trigger');
     if (!dialog || !input || !results || !trigger) return;
 
-    let pagefind: any = null;
+    const isEn = () => document.documentElement.dataset.lang === 'en';
+    const T = (zh: string, en: string) => (isEn() ? en : zh);
+    const msgHTML = (text: string) =>
+      `<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">${text}</div>`;
+    const HINT_HTML =
+      '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem"><span class="i18n-zh">输入关键词开始检索</span><span class="i18n-en">Type keywords to start searching</span></div>';
+
+    // 子路径部署（如 GitHub Pages /SJAI/）：Pagefind 索引里的 url 是站点根相对路径（/join/），
+    // 需要补上 base 前缀，否则点击搜索结果会跳到域名根路径 404。
     const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+    function withBase(url: string) {
+      if (!url) return url;
+      let u = url.startsWith('/') ? url : '/' + url;
+      if (base && u !== base && !u.startsWith(base + '/')) u = base + u;
+      return u;
+    }
+
+    function applyLangMeta() {
+      input!.placeholder = T('搜索章程、成果、报告库…', 'Search charter, research, reports…');
+      const kbd = document.getElementById('search-kbd');
+      if (kbd) {
+        const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+        kbd.textContent = isMac ? '⌘K' : 'Ctrl K';
+      }
+    }
+    applyLangMeta();
+    window.addEventListener('sjai-lang-change', applyLangMeta);
+
+    let pagefind: any = null;
     const pfPath = new URL(`${base}/pagefind/pagefind.js`, location.origin).href;
 
     async function ensure() {
@@ -33,22 +60,22 @@
 
     let timer: number | undefined;
     async function run(q: string) {
-      if (!q.trim()) { results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">输入关键词开始检索</div>'; return; }
+      if (!q.trim()) { results!.innerHTML = HINT_HTML; return; }
       const pf = await ensure();
-      if (!pf) { results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">搜索索引尚未生成，请在构建后使用。</div>'; return; }
+      if (!pf) { results!.innerHTML = msgHTML(T('搜索索引尚未生成，请在构建后使用。', 'The search index is not available yet — please build the site first.')); return; }
       const search = await pf.search(q);
       const items = search.results.slice(0, 8);
-      if (!items.length) { results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">未找到匹配内容</div>'; return; }
+      if (!items.length) { results!.innerHTML = msgHTML(T('未找到匹配内容', 'No matching results found')); return; }
       const html = await Promise.all(items.map(async (r: any) => {
         const d = await r.data();
-        return `<a href="${d.url}"><div style="font-weight:500;font-size:.9rem">${d.meta?.title || '结果'}</div><div class="excerpt" style="font-size:.78rem;color:rgb(var(--muted));margin-top:.25rem">${d.excerpt || ''}</div></a>`;
+        return `<a href="${withBase(d.url)}"><div style="font-weight:500;font-size:.9rem">${d.meta?.title || T('结果', 'Result')}</div><div class="excerpt" style="font-size:.78rem;color:rgb(var(--muted));margin-top:.25rem">${d.excerpt || ''}</div></a>`;
       }));
       results!.innerHTML = html.join('');
     }
 
     input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 180); });
 
-    function open() { dialog!.hidden = false; input!.value = ''; results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">输入关键词开始检索</div>'; input!.focus(); }
+    function open() { dialog!.hidden = false; input!.value = ''; results!.innerHTML = HINT_HTML; input!.focus(); }
     function close() { dialog!.hidden = true; }
     trigger.addEventListener('click', open);
     dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });

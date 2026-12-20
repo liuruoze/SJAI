@@ -3,12 +3,24 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
-interface Props { title?: string; description?: string; }
-const { title, description = SITE.description } = Astro.props;
+interface Props { title?: string; description?: string; titleEn?: string; descriptionEn?: string; }
+const {
+  title,
+  titleEn,
+  description = SITE.description,
+  descriptionEn = SITE.descriptionEn,
+} = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.fullName} — ${SITE.tagline}`;
+const fullTitleEn = titleEn ? `${titleEn} · ${SITE.name}` : `${SITE.fullNameEn} — ${SITE.taglineEn}`;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html
+  lang="zh-CN"
+  data-title-zh={fullTitle}
+  data-title-en={fullTitleEn}
+  data-desc-zh={description}
+  data-desc-en={descriptionEn}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,13 +29,24 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.fullName} — ${S
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <script is:inline>
       (function(){
+        var de = document.documentElement;
         var s = localStorage.getItem('sjai-theme');
-        document.documentElement.dataset.theme = s ? s : 'dark';
+        de.dataset.theme = s ? s : 'dark';
         var l = localStorage.getItem('sjai-lang') || 'zh';
-        document.documentElement.dataset.lang = l;
-        document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+        de.dataset.lang = l;
+        de.lang = l === 'en' ? 'en' : 'zh-CN';
+        function applyMeta() {
+          var en = de.dataset.lang === 'en';
+          var t = en ? de.dataset.titleEn : de.dataset.titleZh;
+          if (t) document.title = t;
+          var meta = document.querySelector('meta[name="description"]');
+          var d = en ? de.dataset.descEn : de.dataset.descZh;
+          if (meta && d) meta.setAttribute('content', d);
+        }
+        applyMeta();
+        window.__sjaiApplyMeta = applyMeta;
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('reveal-ready');
+          de.classList.add('reveal-ready');
         }
       })();
     </script>
@@ -37,6 +60,11 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.fullName} — ${S
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script>
       (function () {
+        // 0. 语言切换时同步 <title> / meta description
+        window.addEventListener('sjai-lang-change', () => {
+          try { (window as any).__sjaiApplyMeta?.(); } catch (_) {}
+        });
+
         // 1. 顶部阅读进度条
         const bar = document.getElementById('progress');
         if (bar) {
