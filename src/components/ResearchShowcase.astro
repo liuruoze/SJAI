@@ -6,96 +6,128 @@ const projects = [
   {
     id: 'mini-alphastar',
     no: '01',
-    tab: 'mini-AlphaStar',
-    tag: 'IEEE ToG 2023 · JAIR 2022',
-    title: 'mini-AlphaStar 与 AlphaStar 深度剖析',
-    paperTitle: 'Revisiting of AlphaStar / An Introduction of mini-AlphaStar',
-    summary:
+    tabZh: 'mini-AlphaStar',
+    tabEn: 'mini-AlphaStar',
+    tag: 'IEEE ToG 2024 · JAIR 2022',
+    titleZh: 'mini-AlphaStar 与 AlphaStar 深度剖析',
+    titleEn: 'mini-AlphaStar & Revisiting of AlphaStar',
+    paperTitle: 'Revisiting of AlphaStar (IEEE ToG 2024)',
+    summaryZh:
       '针对 AlphaStar 闭源且算力门槛高的问题，从零复现可在单机商业服务器训练的可伸缩原型，在 564 维原始动作空间打通监督与强化学习闭环；首次系统剖析 AlphaStar 90 场官方对局录像，揭示其五大核心短板。',
+    summaryEn:
+      'An open-source, scalable reproduction of AlphaStar trainable on a single commercial server across 564 raw actions, paired with the first systematic replay analysis of 90 official AlphaStar matches revealing five core limitations.',
     stats: [
-      { v: '48 CPU · 8 GPU', k: '单机可训练原型（对比 4200 CPU / 32 TPU）' },
-      { v: '564 维', k: '原始动作空间端到端学习' },
+      { vZh: '48 CPU · 8 GPU', vEn: '48 CPU · 8 GPU', kZh: '单机可训练原型（对比 4200 CPU / 32 TPU）', kEn: 'Single-machine prototype (vs. 4200 CPU / 32 TPU)' },
+      { vZh: '564 维', vEn: '564 Actions', kZh: '原始动作空间端到端学习', kEn: 'End-to-end learning in raw action space' },
     ],
     primaryImg: img('mini-alphastar.webp'),
-    primaryLabel: '对局实景',
-    primaryCaption: 'Fig. 13 · mini-AlphaStar 在星际争霸 II 对局 14:00 自主运营与集结部队实景',
+    primaryLabelZh: '对局实景',
+    primaryLabelEn: 'Gameplay',
+    primaryCaptionZh: 'Fig. 13 · mini-AlphaStar 在星际争霸 II 对局 14:00 自主运营与集结部队实景',
+    primaryCaptionEn: 'Fig. 13 · mini-AlphaStar autonomous macro-management and army assembly at 14:00 in SC2',
     archImg: img('mini-as-arch.webp'),
-    archLabel: '系统架构',
-    archCaption: 'Fig. 8 · mini-AlphaStar 监督学习、强化学习与多智能体联赛整体架构',
+    archLabelZh: '系统架构',
+    archLabelEn: 'Architecture',
+    archCaptionZh: 'Fig. 8 · mini-AlphaStar 监督学习、强化学习与多智能体联赛整体架构',
+    archCaptionEn: 'Fig. 8 · Overall SL, RL, and multi-agent league architecture of mini-AlphaStar',
     codeUrl: 'https://github.com/liuruoze/mini-AlphaStar',
     codeSub: 'mini-AlphaStar',
-    paperUrl: 'https://arxiv.org/abs/2104.06890',
-    paperSub: 'arXiv:2104.06890',
+    paperUrl: 'https://doi.org/10.1109/TG.2023.3265975',
+    paperSub: 'DOI: 10.1109/TG.2023.3265975',
   },
   {
     id: 'hiernet-sc2',
     no: '02',
-    tab: 'HierNet-SC2',
+    tabZh: 'HierNet-SC2',
+    tabEn: 'HierNet-SC2',
     tag: 'JAIR 2022 · AAAI 2019',
-    title: '多级分层网络与宏动作自动提取',
-    paperTitle: 'On Efficient Reinforcement Learning for Full-length Game of StarCraft II',
-    summary:
+    titleZh: '多级分层网络与宏动作自动提取',
+    titleEn: 'HierNet-SC2: Hierarchical RL & Macro-Actions',
+    paperTitle: 'On Efficient Reinforcement Learning for Full-length Game of StarCraft II (JAIR 2022)',
+    summaryZh:
       '利用序列模式挖掘从专家轨迹中自动提取宏动作，结合模块化三层分层强化学习架构（HierNet），将状态空间与长时决策大幅压缩，在单机 4 GPU 算力下攻克完整对局并击败全部作弊级内置 AI。',
+    summaryEn:
+      'Combines PrefixSpan macro-action mining from expert trajectories with a modular 3-layer hierarchical RL network, defeating all cheating-level built-in SC2 AIs using a single 4-GPU commercial server.',
     stats: [
-      { v: '96% / 97% / 94%', k: '对抗 Level-8 / 9 / 10 作弊级 AI 胜率' },
-      { v: '单机 4 GPU', k: '普通商业服务器完整训练' },
+      { vZh: '96% / 97% / 94%', vEn: '96% / 97% / 94%', kZh: '对抗 Level-8 / 9 / 10 作弊级 AI 胜率', kEn: 'Win rates vs. cheating Level-8 / 9 / 10 AI' },
+      { vZh: '单机 4 GPU', vEn: '4 GPUs Only', kZh: '普通商业服务器完整训练', kEn: 'Full-length training on one commercial machine' },
     ],
     primaryImg: img('hiernet-sc2.webp'),
-    primaryLabel: '战术实景',
-    primaryCaption: 'Fig. 5 · HierNet-SC2 自主习得的 Stalker Timing 协同进攻战术实景',
+    primaryLabelZh: '战术实景',
+    primaryLabelEn: 'Tactics',
+    primaryCaptionZh: 'Fig. 5 · HierNet-SC2 自主习得的 Stalker Timing 协同进攻战术实景',
+    primaryCaptionEn: 'Fig. 5 · Emergent Stalker Timing coordinated attack learned by HierNet-SC2',
     archImg: img('hiernet-arch.webp'),
-    archLabel: '三层架构',
-    archCaption: 'Fig. 18 · Controller → Base / Battle → Tech / Pop / Fight 最终三层分层架构',
+    archLabelZh: '三层架构',
+    archLabelEn: '3-Layer Net',
+    archCaptionZh: 'Fig. 18 · Controller → Base / Battle → Tech / Pop / Fight 最终三层分层架构',
+    archCaptionEn: 'Fig. 18 · Final 3-layer hierarchical architecture (Controller → Base/Battle → Tech/Pop/Fight)',
     codeUrl: 'https://github.com/liuruoze/HierNet-SC2',
     codeSub: 'HierNet-SC2',
-    paperUrl: 'https://dblp.org/search?q=On+Efficient+Reinforcement+Learning+for+Full-length+Game+of+StarCraft+II',
-    paperSub: 'JAIR 2022 / DBLP',
+    paperUrl: 'https://doi.org/10.1613/jair.1.13743',
+    paperSub: 'DOI: 10.1613/jair.1.13743',
   },
   {
     id: 'thought-game',
     no: '03',
-    tab: 'Thought-Game',
+    tabZh: 'Thought-Game',
+    tabEn: 'Thought-Game',
     tag: 'IEEE ToG 2022',
-    title: '抽象前向模型（Thought-Game）与 XfrNet',
-    paperTitle: 'Efficient Reinforcement Learning for StarCraft by Abstract Forward Models and Transfer Learning',
-    summary:
+    titleZh: '抽象前向模型（Thought-Game）与 XfrNet',
+    titleEn: 'Thought-Game Abstract Models & XfrNet',
+    paperTitle: 'Efficient Reinforcement Learning for StarCraft by Abstract Forward Models and Transfer Learning (IEEE ToG 2022)',
+    summaryZh:
       '借鉴人类玩家的思维推演方式，构造轻量抽象前向模型进行自适应课程预训练，再经由 XfrNet 迁移至状态与动作空间不对等的真实游戏环境，将达到 99% 胜率的训练时间压缩至约一小时。',
+    summaryEn:
+      'Inspired by human mental simulation, pre-trains policies in a lightweight abstract forward model (Thought-Game) and transfers them via XfrNet across unequal state/action spaces, reaching 99% win rate in 1.08 hours.',
     stats: [
-      { v: '1.08 小时', k: '单机达成对 Level-7 内置 AI 99% 胜率' },
-      { v: '~100× 提速', k: '训练时间较此前同类方法显著缩短' },
+      { vZh: '1.08 小时', vEn: '1.08 Hours', kZh: '单机达成对 Level-7 内置 AI 99% 胜率', kEn: 'To achieve 99% win rate vs. Level-7 AI' },
+      { vZh: '~100× 提速', vEn: '~100× Faster', kZh: '训练时间较此前同类方法显著缩短', kEn: 'Training speedup over prior full-game baselines' },
     ],
     primaryImg: img('sc2-battle-glow.webp'),
-    primaryLabel: '对抗场景',
-    primaryCaption: 'StarCraft II 高维实时对抗环境：大规模单位协同、资源与多线决策',
+    primaryLabelZh: '对抗场景',
+    primaryLabelEn: 'SC2 Arena',
+    primaryCaptionZh: 'StarCraft II 高维实时对抗环境：大规模单位协同、资源与多线决策',
+    primaryCaptionEn: 'High-dimensional real-time adversarial environment in StarCraft II',
     archImg: img('xfrnet-arch.webp'),
-    archLabel: 'XfrNet 架构',
-    archCaption: 'Fig. 7 · XfrNet 异构状态/动作空间迁移网络（ResNet-18 小地图编码 + 加权融合）',
+    archLabelZh: 'XfrNet 架构',
+    archLabelEn: 'XfrNet',
+    archCaptionZh: 'Fig. 7 · XfrNet 异构状态/动作空间迁移网络（ResNet-18 小地图编码 + 加权融合）',
+    archCaptionEn: 'Fig. 7 · XfrNet transfer architecture with ResNet-18 minimap encoder and weighted fusion',
     codeUrl: 'https://github.com/liuruoze/Thought-SC2',
     codeSub: 'Thought-SC2',
-    paperUrl: 'https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Efficient%20Reinforcement%20Learning%20for%20StarCraft%20by%20Abstract%20Forward%20Models%20and%20Transfer%20Learning',
-    paperSub: 'IEEE Xplore',
+    paperUrl: 'https://doi.org/10.1109/TG.2021.3071162',
+    paperSub: 'DOI: 10.1109/TG.2021.3071162',
   },
   {
     id: 'real-world-ai',
     no: '04',
-    tab: '现实复杂决策',
-    tag: 'ICARCE 2026 · AMMCS 2025 · 国家软著',
-    title: '从博弈游戏走向真实世界决策',
-    paperTitle: 'A Deep Reinforcement Learning Method for Control Optimization in Reservoir Operation / ICARCE 2026 Wargame',
-    summary:
+    tabZh: '现实复杂决策',
+    tabEn: 'Real-World AI',
+    tag: 'ICARCE 2026 · AMMCS 2025 · 软著',
+    titleZh: '从博弈游戏走向真实世界决策',
+    titleEn: 'From Game AI to Real-World Decision-Making',
+    paperTitle: 'Wargame Tactical AI & Reservoir Operation Optimization (ICARCE 2026 / AMMCS 2025)',
+    summaryZh:
       '将大规模强化学习框架延伸至非完美信息兵棋推演与水库调度优化：在复杂兵棋环境中将智能指挥官胜率从 0% 提升至 86%–90%；在四川真实水库调度中验证加速收敛并完成软件著作权工程封装。',
+    summaryEn:
+      'Extends scalable RL prototypes to imperfect-information wargame simulation (lifting win rate from 0% to 86%–90%) and real-world hydropower reservoir dispatch optimization in Sichuan, packaged with national software copyright.',
     stats: [
-      { v: '86%–90%', k: '兵棋智能指挥官胜率（基线方法 0%）' },
-      { v: '国家软著', k: '深度强化学习水库调度优化软件' },
+      { vZh: '86%–90%', vEn: '86%–90%', kZh: '兵棋智能指挥官胜率（基线方法 0%）', kEn: 'Wargame AI commander win rate (vs. 0% baseline)' },
+      { vZh: '国家软著', vEn: 'Software IP', kZh: '深度强化学习水库调度优化软件', kEn: 'Registered DRL reservoir optimization software' },
     ],
     primaryImg: img('wargame-map.webp'),
-    primaryLabel: '兵棋推演',
-    primaryCaption: '图 5-27 · 非完美信息多算子兵棋对抗推演环境示意图',
+    primaryLabelZh: '兵棋推演',
+    primaryLabelEn: 'Wargame',
+    primaryCaptionZh: '图 5-27 · 非完美信息多算子兵棋对抗推演环境示意图',
+    primaryCaptionEn: 'Fig. 5-27 · Imperfect-information multi-unit tactical wargame simulation map',
     archImg: img('alphastar-battle.webp'),
-    archLabel: '微操剖析',
-    archCaption: 'Fig. 11 · 高精度多单位微操作与时序决策分析实景',
+    archLabelZh: '微操剖析',
+    archLabelEn: 'Micro Analysis',
+    archCaptionZh: 'Fig. 11 · 高精度多单位微操作与时序决策分析实景',
+    archCaptionEn: 'Fig. 11 · High-precision multi-unit micro-control and temporal decision analysis',
     codeUrl: 'https://github.com/liuruoze',
-    codeSub: '开源框架主页',
+    codeSub: 'github.com/liuruoze',
     paperUrl: 'https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=A%20Deep%20Reinforcement%20Learning%20Method%20for%20Control%20Optimization%20in%20Reservoir%20Operation',
     paperSub: 'AMMCS / ICARCE',
     lightFramePrimary: true,
@@ -106,8 +138,10 @@ const projects = [
 <section id="showcase" class="showcase-section wrap">
   <div class="showcase-intro">
     <div class="section-eyebrow">FEATURED RESEARCH</div>
-    <h2 class="showcase-heading">代表性研究与系统</h2>
-    <p class="showcase-lead muted">向下滚动浏览小组核心工作，右侧视图与标签将同步切换。</p>
+    <h2 class="showcase-heading i18n-zh">代表性研究与系统</h2>
+    <h2 class="showcase-heading i18n-en">Featured Research &amp; Systems</h2>
+    <p class="showcase-lead muted i18n-zh">向下滚动浏览小组核心工作，右侧视图与标签将同步切换。</p>
+    <p class="showcase-lead muted i18n-en">Scroll to explore our flagship projects — the visual stage and tabs on the right sync automatically.</p>
   </div>
 
   <div class="showcase-grid" id="showcase-root">
@@ -124,74 +158,76 @@ const projects = [
             <span class="step-tag mono">{p.tag}</span>
           </div>
 
-          <h3 class="step-title">{p.title}</h3>
-          <p class="step-summary">{p.summary}</p>
+          <h3 class="step-title">
+            <span class="i18n-zh">{p.titleZh}</span>
+            <span class="i18n-en">{p.titleEn}</span>
+          </h3>
+          <p class="step-summary i18n-zh">{p.summaryZh}</p>
+          <p class="step-summary i18n-en">{p.summaryEn}</p>
 
           <!-- 移动端内联图片 -->
           <div class="mobile-media">
             <div class={`media-shell ${p.lightFramePrimary ? 'is-light-plate' : ''}`}>
-              <img src={p.primaryImg} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} />
+              <img src={p.primaryImg} alt={p.titleEn} loading={idx === 0 ? 'eager' : 'lazy'} />
             </div>
-            <div class="mono muted mobile-cap">{p.primaryCaption}</div>
+            <div class="mono muted mobile-cap i18n-zh">{p.primaryCaptionZh}</div>
+            <div class="mono muted mobile-cap i18n-en">{p.primaryCaptionEn}</div>
           </div>
 
           <div class="step-stats">
             {p.stats.map((st) => (
               <div class="step-stat">
-                <div class="stat-val mono">{st.v}</div>
-                <div class="stat-key">{st.k}</div>
+                <div class="stat-val mono">
+                  <span class="i18n-zh">{st.vZh}</span>
+                  <span class="i18n-en">{st.vEn}</span>
+                </div>
+                <div class="stat-key i18n-zh">{st.kZh}</div>
+                <div class="stat-key i18n-en">{st.kEn}</div>
               </div>
             ))}
           </div>
 
-          <!-- 每个项目标配 3 个交互小框：GitHub 代码 / 论文公开链接 / 邮件索取全文 -->
+          <!-- 每个项目标配 3 个交互小框：GitHub 代码 / 论文直达 DOI / 邮件索取全文 -->
           <div class="action-cards">
-            <!-- 框 1：GitHub 代码 -->
-            <a
-              class="action-card"
-              href={p.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="action-card" href={p.codeUrl} target="_blank" rel="noopener noreferrer">
               <div class="action-card-top">
                 <span class="mono accent action-k">01 · CODE</span>
                 <span class="mono muted action-ic" aria-hidden="true">↗</span>
               </div>
-              <div class="action-title">GitHub 代码</div>
+              <div class="action-title i18n-zh">GitHub 代码</div>
+              <div class="action-title i18n-en">Source Code</div>
               <div class="action-sub mono">{p.codeSub}</div>
             </a>
 
-            <!-- 框 2：论文公开网址 -->
-            <a
-              class="action-card"
-              href={p.paperUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="action-card" href={p.paperUrl} target="_blank" rel="noopener noreferrer">
               <div class="action-card-top">
                 <span class="mono accent action-k">02 · PAPER</span>
                 <span class="mono muted action-ic" aria-hidden="true">↗</span>
               </div>
-              <div class="action-title">论文公开页</div>
+              <div class="action-title i18n-zh">论文直达</div>
+              <div class="action-title i18n-en">Paper (DOI)</div>
               <div class="action-sub mono">{p.paperSub}</div>
             </a>
 
-            <!-- 框 3：无权限时邮件索取论文（JS 拼接防爬虫，无静态 mailto） -->
             <button
               type="button"
               class="action-card action-card-req paper-request-btn"
               data-user="liuruoze"
               data-domain="163.com"
               data-paper={p.paperTitle}
-              data-tab={p.tab}
-              title="无下载权限？点击复制导师邮箱发信索取全文"
+              data-tab={p.tabEn}
+              title="无下载权限？点击复制导师邮箱发信索取全文 / Click to copy email to request PDF"
             >
               <div class="action-card-top">
                 <span class="mono accent action-k">03 · REQUEST</span>
                 <span class="mono muted action-ic" aria-hidden="true">✉</span>
               </div>
-              <div class="action-title">索取全文</div>
-              <div class="action-sub req-hint">发邮件申请资料</div>
+              <div class="action-title i18n-zh">索取全文</div>
+              <div class="action-title i18n-en">Request PDF</div>
+              <div class="action-sub req-hint">
+                <span class="i18n-zh">发邮件申请资料</span>
+                <span class="i18n-en">Email for copy</span>
+              </div>
             </button>
           </div>
         </article>
@@ -211,7 +247,8 @@ const projects = [
               data-tab-index={idx}
             >
               <span class="tab-num">{p.no}</span>
-              <span class="tab-label">{p.tab}</span>
+              <span class="tab-label i18n-zh">{p.tabZh}</span>
+              <span class="tab-label i18n-en">{p.tabEn}</span>
             </button>
           ))}
         </div>
@@ -224,18 +261,24 @@ const projects = [
               data-mode="primary"
             >
               <div class={`slide-layer layer-primary ${p.lightFramePrimary ? 'plate-light' : ''}`}>
-                <img src={p.primaryImg} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} />
+                <img src={p.primaryImg} alt={p.titleEn} loading={idx === 0 ? 'eager' : 'lazy'} />
               </div>
 
               <div class={`slide-layer layer-arch ${p.id === 'real-world-ai' ? '' : 'plate-light'}`}>
-                <img src={p.archImg} alt={`${p.title} 架构图`} loading="lazy" />
+                <img src={p.archImg} alt={`${p.titleEn} architecture`} loading="lazy" />
               </div>
 
               <div class="slide-scrim" aria-hidden="true"></div>
 
               <div class="mode-switch" role="group" aria-label="切换实景与架构图">
-                <button type="button" class="mode-btn mono is-on" data-set-mode="primary">{p.primaryLabel}</button>
-                <button type="button" class="mode-btn mono" data-set-mode="arch">{p.archLabel}</button>
+                <button type="button" class="mode-btn mono is-on" data-set-mode="primary">
+                  <span class="i18n-zh">{p.primaryLabelZh}</span>
+                  <span class="i18n-en">{p.primaryLabelEn}</span>
+                </button>
+                <button type="button" class="mode-btn mono" data-set-mode="arch">
+                  <span class="i18n-zh">{p.archLabelZh}</span>
+                  <span class="i18n-en">{p.archLabelEn}</span>
+                </button>
               </div>
 
               <div class="slide-hud">
@@ -243,8 +286,15 @@ const projects = [
                   <span class="mono accent hud-badge">{p.tag}</span>
                   <span class="mono muted hud-counter">{p.no} / 04</span>
                 </div>
-                <p class="hud-caption" data-cap-primary={p.primaryCaption} data-cap-arch={p.archCaption}>
-                  {p.primaryCaption}
+                <p
+                  class="hud-caption"
+                  data-cap-primary-zh={p.primaryCaptionZh}
+                  data-cap-primary-en={p.primaryCaptionEn}
+                  data-cap-arch-zh={p.archCaptionZh}
+                  data-cap-arch-en={p.archCaptionEn}
+                >
+                  <span class="i18n-zh">{p.primaryCaptionZh}</span>
+                  <span class="i18n-en">{p.primaryCaptionEn}</span>
                 </p>
               </div>
             </div>
@@ -288,7 +338,6 @@ const projects = [
       }
     }
 
-    // 1. 滚动同步
     let ticking = false;
     function syncOnScroll() {
       ticking = false;
@@ -318,7 +367,6 @@ const projects = [
       { passive: true }
     );
 
-    // 2. 点击右侧上方标签页跳转
     tabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.tabIndex || 0);
@@ -331,40 +379,41 @@ const projects = [
       });
     });
 
-    // 3. 实景 / 架构双模式切换
     slides.forEach((slide) => {
       const capEl = slide.querySelector('.hud-caption') as HTMLElement | null;
+      const zhSpan = capEl?.querySelector('.i18n-zh') as HTMLElement | null;
+      const enSpan = capEl?.querySelector('.i18n-en') as HTMLElement | null;
       const modeBtns = Array.from(slide.querySelectorAll('.mode-btn')) as HTMLButtonElement[];
       modeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.setMode || 'primary';
           slide.dataset.mode = mode;
           modeBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
-          if (capEl) {
-            capEl.textContent =
-              mode === 'arch' ? capEl.dataset.capArch || '' : capEl.dataset.capPrimary || '';
+          if (capEl && zhSpan && enSpan) {
+            zhSpan.textContent = mode === 'arch' ? (capEl.dataset.capArchZh || '') : (capEl.dataset.capPrimaryZh || '');
+            enSpan.textContent = mode === 'arch' ? (capEl.dataset.capArchEn || '') : (capEl.dataset.capPrimaryEn || '');
           }
         });
       });
     });
 
-    // 4. 框 3：防爬虫邮箱拼接 + 一键复制索取论文（零 mailto，兼容内网 HTTP）
     root.querySelectorAll('.paper-request-btn').forEach((btn) => {
       const el = btn as HTMLButtonElement;
       const email = `${el.dataset.user || ''}@${el.dataset.domain || ''}`;
-      const tabName = el.dataset.tab || '论文';
+      const tabName = el.dataset.tab || 'Paper';
       const hint = el.querySelector('.req-hint') as HTMLElement | null;
 
       el.addEventListener('click', async () => {
+        const isEn = document.documentElement.dataset.lang === 'en';
         if (hint) {
           hint.textContent = email;
           hint.classList.add('mono');
         }
         const ok = await copyText(email);
         showToast(
-          ok
-            ? `已复制邮箱 ${email}，发信注明索取「${tabName}」论文全文即可`
-            : `请发邮件至 ${email} 注明索取「${tabName}」论文全文`,
+          isEn
+            ? (ok ? `Copied ${email} — please email to request the ${tabName} PDF` : `Please email ${email} to request the ${tabName} PDF`)
+            : (ok ? `已复制邮箱 ${email}，发信注明索取「${tabName}」论文全文即可` : `请发邮件至 ${email} 注明索取「${tabName}」论文全文`),
           3400
         );
       });
@@ -375,24 +424,10 @@ const projects = [
 </script>
 
 <style>
-  .showcase-section {
-    padding-block: clamp(4.5rem, 9vw, 7.5rem);
-  }
-  .showcase-intro {
-    max-width: 640px;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-  .showcase-heading {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -.035em;
-    line-height: 1.15;
-    margin: 0;
-  }
-  .showcase-lead {
-    font-size: 1rem;
-    margin: .9rem 0 0;
-  }
+  .showcase-section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .showcase-intro { max-width: 640px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .showcase-heading { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; margin: 0; }
+  .showcase-lead { font-size: 1rem; margin: .9rem 0 0; }
 
   .showcase-grid {
     display: grid;
@@ -401,11 +436,7 @@ const projects = [
     align-items: start;
   }
 
-  /* 左侧滚动章节 */
-  .showcase-steps {
-    display: flex;
-    flex-direction: column;
-  }
+  .showcase-steps { display: flex; flex-direction: column; }
   .showcase-step {
     min-height: 66vh;
     display: flex;
@@ -416,250 +447,94 @@ const projects = [
     opacity: .34;
     transition: opacity .45s cubic-bezier(.22, 1, .36, 1), border-color .45s ease;
   }
-  .showcase-step:first-child {
-    border-top: 0;
-    padding-top: 1rem;
-  }
-  .showcase-step.is-active {
-    opacity: 1;
-    border-top-color: rgb(var(--accent) / 0.3);
-  }
+  .showcase-step:first-child { border-top: 0; padding-top: 1rem; }
+  .showcase-step.is-active { opacity: 1; border-top-color: rgb(var(--accent) / 0.3); }
 
-  .step-meta {
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    margin-bottom: 1.1rem;
-  }
-  .step-no {
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-  }
+  .step-meta { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.1rem; }
+  .step-no { font-size: .78rem; font-weight: 600; letter-spacing: .08em; }
   .step-tag {
-    font-size: .7rem;
-    letter-spacing: .06em;
-    color: rgb(var(--muted));
-    padding: .2rem .6rem;
-    border-radius: 999px;
-    border: 1px solid rgb(var(--line) / 0.12);
-    background: rgb(var(--line) / 0.03);
+    font-size: .7rem; letter-spacing: .06em; color: rgb(var(--muted));
+    padding: .2rem .6rem; border-radius: 999px;
+    border: 1px solid rgb(var(--line) / 0.12); background: rgb(var(--line) / 0.03);
   }
-  .step-title {
-    font-size: clamp(1.42rem, 2.4vw, 2rem);
-    font-weight: 600;
-    letter-spacing: -.028em;
-    line-height: 1.24;
-    margin: 0;
-  }
-  .step-summary {
-    font-size: .95rem;
-    line-height: 1.8;
-    color: rgb(var(--muted));
-    margin: 1.05rem 0 0;
-    max-width: 520px;
-  }
+  .step-title { font-size: clamp(1.42rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -.028em; line-height: 1.24; margin: 0; }
+  .step-summary { font-size: .95rem; line-height: 1.8; color: rgb(var(--muted)); margin: 1.05rem 0 0; max-width: 520px; }
 
   .step-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
-    margin-top: 1.65rem;
-    padding-top: 1.3rem;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem; margin-top: 1.65rem; padding-top: 1.3rem;
     border-top: 1px solid rgb(var(--line) / 0.08);
   }
-  .stat-val {
-    font-size: clamp(1.12rem, 1.7vw, 1.4rem);
-    font-weight: 600;
-    color: rgb(var(--fg));
-    letter-spacing: -.02em;
-  }
-  .stat-key {
-    font-size: .77rem;
-    color: rgb(var(--muted));
-    margin-top: .25rem;
-    line-height: 1.5;
-  }
+  .stat-val { font-size: clamp(1.12rem, 1.7vw, 1.4rem); font-weight: 600; color: rgb(var(--fg)); letter-spacing: -.02em; }
+  .stat-key { font-size: .77rem; color: rgb(var(--muted)); margin-top: .25rem; line-height: 1.5; }
 
-  /* 三联小框：Code / Paper / Email Request */
-  .action-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .65rem;
-    margin-top: 1.5rem;
-  }
+  .action-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin-top: 1.5rem; }
   .action-card {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    padding: .82rem .9rem;
-    border-radius: 14px;
+    display: flex; flex-direction: column; text-align: left;
+    padding: .82rem .9rem; border-radius: 14px;
     border: 1px solid rgb(var(--line) / 0.11);
     background: rgb(var(--panel) / 0.65);
     backdrop-filter: blur(10px);
-    color: rgb(var(--fg));
-    cursor: pointer;
-    font-family: inherit;
+    color: rgb(var(--fg)); cursor: pointer; font-family: inherit;
     transition: border-color .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1), background .25s ease;
   }
-  .action-card:hover {
-    transform: translateY(-2px);
-    border-color: rgb(var(--accent) / 0.5);
-    background: rgb(var(--accent) / 0.08);
-  }
-  .action-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: .45rem;
-  }
-  .action-k {
-    font-size: .62rem;
-    letter-spacing: .08em;
-    font-weight: 600;
-  }
-  .action-ic {
-    font-size: .74rem;
-    transition: transform .2s ease, color .2s ease;
-  }
-  .action-card:hover .action-ic {
-    color: rgb(var(--accent));
-    transform: translate(1px, -1px);
-  }
-  .action-title {
-    font-size: .86rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-  .action-sub {
-    font-size: .68rem;
-    color: rgb(var(--muted));
-    margin-top: .28rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .action-card-req {
-    border-style: dashed;
-    border-color: rgb(var(--accent) / 0.28);
-  }
-  .action-card-req:hover {
-    border-style: solid;
-  }
+  .action-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / 0.5); background: rgb(var(--accent) / 0.08); }
+  .action-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; }
+  .action-k { font-size: .62rem; letter-spacing: .08em; font-weight: 600; }
+  .action-ic { font-size: .74rem; transition: transform .2s ease, color .2s ease; }
+  .action-card:hover .action-ic { color: rgb(var(--accent)); transform: translate(1px, -1px); }
+  .action-title { font-size: .86rem; font-weight: 600; line-height: 1.25; }
+  .action-sub { font-size: .68rem; color: rgb(var(--muted)); margin-top: .28rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .action-card-req { border-style: dashed; border-color: rgb(var(--accent) / 0.28); }
+  .action-card-req:hover { border-style: solid; }
 
   .mobile-media { display: none; }
 
-  /* 右侧 Sticky 视窗 */
-  .showcase-sticky-col {
-    position: sticky;
-    top: 96px;
-  }
+  .showcase-sticky-col { position: sticky; top: 96px; }
   .sticky-stage {
-    border-radius: 24px;
-    border: 1px solid rgb(var(--line) / 0.11);
+    border-radius: 24px; border: 1px solid rgb(var(--line) / 0.11);
     background: rgb(var(--panel) / 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     padding: .85rem;
     box-shadow: 0 28px 80px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08);
   }
-  :root[data-theme='light'] .sticky-stage {
-    background: rgb(var(--panel) / 0.95);
-    box-shadow: 0 20px 60px rgb(15 23 42 / 0.08);
-  }
+  :root[data-theme='light'] .sticky-stage { background: rgb(var(--panel) / 0.95); box-shadow: 0 20px 60px rgb(15 23 42 / 0.08); }
 
   .stage-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .35rem;
-    padding: .3rem;
-    margin-bottom: .75rem;
-    border-radius: 16px;
-    background: rgb(var(--ink) / 0.55);
-    border: 1px solid rgb(var(--line) / 0.07);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .35rem; padding: .3rem; margin-bottom: .75rem; border-radius: 16px;
+    background: rgb(var(--ink) / 0.55); border: 1px solid rgb(var(--line) / 0.07);
   }
-  :root[data-theme='light'] .stage-tabs {
-    background: rgb(var(--panel-elevated) / 0.9);
-  }
+  :root[data-theme='light'] .stage-tabs { background: rgb(var(--panel-elevated) / 0.9); }
   .stage-tab {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .38rem;
-    padding: .56rem .45rem;
-    border-radius: 12px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: rgb(var(--muted));
-    font-size: .72rem;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: center; gap: .38rem;
+    padding: .56rem .45rem; border-radius: 12px; border: 1px solid transparent;
+    background: transparent; color: rgb(var(--muted)); font-size: .72rem; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     transition: all .28s cubic-bezier(.22, 1, .36, 1);
   }
   .stage-tab:hover { color: rgb(var(--fg)); }
   .stage-tab.is-active {
-    background: rgb(var(--panel-elevated));
-    border-color: rgb(var(--accent) / 0.38);
-    color: rgb(var(--fg));
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+    background: rgb(var(--panel-elevated)); border-color: rgb(var(--accent) / 0.38);
+    color: rgb(var(--fg)); box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
   }
-  :root[data-theme='light'] .stage-tab.is-active {
-    background: #ffffff;
-    box-shadow: 0 4px 14px rgb(15 23 42 / 0.08);
-  }
-  .tab-num {
-    color: rgb(var(--accent));
-    font-weight: 600;
-    font-size: .68rem;
-  }
+  :root[data-theme='light'] .stage-tab.is-active { background: #ffffff; box-shadow: 0 4px 14px rgb(15 23 42 / 0.08); }
+  .tab-num { color: rgb(var(--accent)); font-weight: 600; font-size: .68rem; }
 
-  .stage-viewport {
-    position: relative;
-    aspect-ratio: 16 / 10.6;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #050811;
-  }
+  .stage-viewport { position: relative; aspect-ratio: 16 / 10.6; border-radius: 16px; overflow: hidden; background: #050811; }
   .stage-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(1.03);
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; transform: scale(1.03);
     transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
   }
-  .stage-slide.is-active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: scale(1);
-    z-index: 2;
-  }
+  .stage-slide.is-active { opacity: 1; pointer-events: auto; transform: scale(1); z-index: 2; }
 
-  .slide-layer {
-    position: absolute;
-    inset: 0;
-    transition: opacity .35s ease;
-  }
-  .slide-layer img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .slide-layer { position: absolute; inset: 0; transition: opacity .35s ease; }
+  .slide-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .slide-layer.plate-light {
-    background: #f8fafc;
-    padding: 1.4rem 1.4rem 4.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #f8fafc; padding: 1.4rem 1.4rem 4.8rem;
+    display: flex; align-items: center; justify-content: center;
   }
-  .slide-layer.plate-light img {
-    object-fit: contain;
-    max-height: 100%;
-    border-radius: 8px;
-  }
+  .slide-layer.plate-light img { object-fit: contain; max-height: 100%; border-radius: 8px; }
 
   .stage-slide[data-mode='primary'] .layer-primary { opacity: 1; }
   .stage-slide[data-mode='primary'] .layer-arch { opacity: 0; pointer-events: none; }
@@ -667,73 +542,32 @@ const projects = [
   .stage-slide[data-mode='arch'] .layer-arch { opacity: 1; }
 
   .slide-scrim {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+    position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(5, 8, 17, 0.22) 0%, transparent 28%, rgba(5, 8, 17, 0.12) 58%, rgba(5, 8, 17, 0.9) 100%);
   }
 
   .mode-switch {
-    position: absolute;
-    top: .85rem;
-    right: .85rem;
-    z-index: 4;
-    display: inline-flex;
-    padding: .2rem;
-    border-radius: 999px;
-    background: rgba(6, 9, 17, 0.72);
-    backdrop-filter: blur(12px);
+    position: absolute; top: .85rem; right: .85rem; z-index: 4;
+    display: inline-flex; padding: .2rem; border-radius: 999px;
+    background: rgba(6, 9, 17, 0.72); backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
   .mode-btn {
-    border: 0;
-    background: transparent;
-    color: rgba(226, 232, 240, 0.72);
-    font-size: .68rem;
-    padding: .28rem .68rem;
-    border-radius: 999px;
-    cursor: pointer;
+    border: 0; background: transparent; color: rgba(226, 232, 240, 0.72);
+    font-size: .68rem; padding: .28rem .68rem; border-radius: 999px; cursor: pointer;
     transition: all .2s ease;
   }
-  .mode-btn.is-on {
-    background: #f8fafc;
-    color: #060911;
-    font-weight: 600;
-  }
+  .mode-btn.is-on { background: #f8fafc; color: #060911; font-weight: 600; }
 
-  .slide-hud {
-    position: absolute;
-    left: 1.15rem;
-    right: 1.15rem;
-    bottom: 1rem;
-    z-index: 4;
-  }
-  .hud-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: .35rem;
-  }
+  .slide-hud { position: absolute; left: 1.15rem; right: 1.15rem; bottom: 1rem; z-index: 4; }
+  .hud-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .35rem; }
   .hud-badge { font-size: .68rem; letter-spacing: .08em; }
   .hud-counter { font-size: .68rem; color: rgba(226, 232, 240, 0.7); }
-  .hud-caption {
-    margin: 0;
-    font-size: .82rem;
-    color: rgba(241, 245, 249, 0.92);
-    line-height: 1.45;
-  }
+  .hud-caption { margin: 0; font-size: .82rem; color: rgba(241, 245, 249, 0.92); line-height: 1.45; }
 
-  .stage-progress {
-    height: 2px;
-    margin-top: .75rem;
-    border-radius: 999px;
-    background: rgb(var(--line) / 0.08);
-    overflow: hidden;
-  }
+  .stage-progress { height: 2px; margin-top: .75rem; border-radius: 999px; background: rgb(var(--line) / 0.08); overflow: hidden; }
   .stage-progress-fill {
-    height: 100%;
-    width: 25%;
-    border-radius: 999px;
+    height: 100%; width: 25%; border-radius: 999px;
     background: linear-gradient(90deg, rgb(var(--accent-vivid)), rgb(var(--accent2)));
     transition: width .45s cubic-bezier(.22, 1, .36, 1);
   }
@@ -744,11 +578,8 @@ const projects = [
     .showcase-step { min-height: auto; opacity: 1; padding: 2.2rem 0; }
     .mobile-media { display: block; margin-top: 1.35rem; }
     .media-shell {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgb(var(--line) / 0.12);
-      aspect-ratio: 16 / 10;
-      background: #050811;
+      border-radius: 16px; overflow: hidden; border: 1px solid rgb(var(--line) / 0.12);
+      aspect-ratio: 16 / 10; background: #050811;
     }
     .media-shell.is-light-plate { background: #f8fafc; padding: .5rem; }
     .media-shell img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }

@@ -19,6 +19,9 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.fullName} — ${S
       (function(){
         var s = localStorage.getItem('sjai-theme');
         document.documentElement.dataset.theme = s ? s : 'dark';
+        var l = localStorage.getItem('sjai-lang') || 'zh';
+        document.documentElement.dataset.lang = l;
+        document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('reveal-ready');
         }

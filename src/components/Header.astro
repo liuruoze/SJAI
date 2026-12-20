@@ -9,6 +9,15 @@ function active(p: string) {
   if (p === '/') return path === base || path === base.replace(/\/$/, '') + '/';
   return path.startsWith(base.replace(/\/$/, '') + p);
 }
+const enMap: Record<string, string> = {
+  '/': 'Home',
+  '/about': 'About',
+  '/program': 'Program',
+  '/achievements': 'Research',
+  '/reports': 'Reports',
+  '/charter': 'Charter',
+  '/join': 'Join',
+};
 ---
 <header class="site-header">
   <div class="wrap header-inner">
@@ -29,23 +38,53 @@ function active(p: string) {
     </a>
 
     <nav class="desktop-nav" aria-label="主导航">
-      {NAV.map((n) => <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>{n.label}</a>)}
+      {NAV.map((n) => (
+        <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>
+          <span class="i18n-zh">{n.label}</span>
+          <span class="i18n-en">{enMap[n.href] || n.label}</span>
+        </a>
+      ))}
     </nav>
 
     <div class="header-actions">
       <SearchDialog />
+      <button
+        id="lang-toggle"
+        type="button"
+        class="btn btn-ghost lang-btn mono"
+        aria-label="切换中英文 / Switch Language"
+        title="切换中英文 / Switch Language"
+      >
+        <span class="i18n-zh">EN</span>
+        <span class="i18n-en">中</span>
+      </button>
       <ThemeToggle />
       <button id="menu-toggle" class="btn btn-ghost menu-btn" aria-label="菜单">☰</button>
     </div>
   </div>
   <nav id="mobile-nav" class="wrap mobile-nav" aria-label="移动端导航">
-    {NAV.map((n) => <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>{n.label}</a>)}
+    {NAV.map((n) => (
+      <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>
+        <span class="i18n-zh">{n.label}</span>
+        <span class="i18n-en">{enMap[n.href] || n.label}</span>
+      </a>
+    ))}
   </nav>
 </header>
 <script>
   const t = document.getElementById('menu-toggle');
   const m = document.getElementById('mobile-nav');
   t?.addEventListener('click', () => { if (m) m.classList.toggle('open'); });
+
+  const langBtn = document.getElementById('lang-toggle');
+  langBtn?.addEventListener('click', () => {
+    const cur = document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
+    const next = cur === 'en' ? 'zh' : 'en';
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next === 'en' ? 'en' : 'zh-CN';
+    localStorage.setItem('sjai-lang', next);
+    window.dispatchEvent(new CustomEvent('sjai-lang-change', { detail: { lang: next } }));
+  });
 </script>
 <style>
   .site-header {
@@ -67,7 +106,15 @@ function active(p: string) {
     border-left: 1px solid rgb(var(--line) / 0.16);
   }
   .desktop-nav { display: flex; align-items: center; gap: .55rem; }
-  .header-actions { display: flex; align-items: center; gap: .65rem; }
+  .header-actions { display: flex; align-items: center; gap: .55rem; }
+  .lang-btn {
+    padding: .38rem .68rem;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    min-width: 40px;
+    justify-content: center;
+  }
   .menu-btn { padding: .42rem .75rem; font-size: .85rem; display: none; }
   .mobile-nav { display: none; padding: .6rem 0 1.2rem; flex-direction: column; gap: .3rem; }
   .mobile-nav.open { display: flex; }

@@ -338,3 +338,7 @@ html.reveal-ready .reveal.in-view {
   html.reveal-ready .reveal { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* === Global Bilingual Toggle (ZH / EN) === */
+:root:not([data-lang='en']) .i18n-en { display: none !important; }
+:root[data-lang='en'] .i18n-zh { display: none !important; }

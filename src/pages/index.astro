@@ -9,7 +9,7 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
 ---
 <BaseLayout>
 
-  <!-- 1. 极简宇宙与神经光带首屏：SJAI 醒目领衔 -->
+  <!-- 1. 极简宇宙与神经光带首屏：SJAI 醒目领衔（中英双语） -->
   <section class="hero-stage">
     <div class="hero-photo" style={`background-image:url('${heroBg}')`} aria-hidden="true"></div>
     <HeroCanvas />
@@ -17,29 +17,37 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     <div class="wrap hero-content">
       <div class="hero-eyebrow">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span class="mono">SUPER JOINT ARTIFICIAL INTELLIGENCE · 三江学院计算机科学与工程学院</span>
+        <span class="mono i18n-zh">SUPER JOINT ARTIFICIAL INTELLIGENCE · 三江学院计算机科学与工程学院</span>
+        <span class="mono i18n-en">SUPER JOINT ARTIFICIAL INTELLIGENCE · SCHOOL OF CSE, SANJIANG UNIVERSITY</span>
       </div>
 
       <h1 class="hero-title">
         <span class="hero-title-row">
           <span class="hero-brand-mark">SJAI</span>
           <span class="hero-dash" aria-hidden="true">—</span>
-          <span>探索复杂博弈的</span>
+          <span class="i18n-zh">探索复杂博弈的</span>
+          <span class="i18n-en">Pioneering</span>
         </span>
-        <span class="grad-text">智能决策边界</span>
+        <span class="grad-text i18n-zh">智能决策边界</span>
+        <span class="grad-text i18n-en">Intelligent Decision-Making</span>
       </h1>
 
-      <p class="hero-lead">
+      <p class="hero-lead i18n-zh">
         从星际争霸 II 到现实序贯决策——面向本科生的深度强化学习与博弈智能研究小组。
+      </p>
+      <p class="hero-lead i18n-en">
+        From StarCraft II to real-world sequential decision-making — an undergraduate research group dedicated to deep reinforcement learning and game AI.
       </p>
 
       <div class="hero-cta">
         <a class="btn btn-primary" href="#showcase">
-          <span>浏览代表性工作</span>
+          <span class="i18n-zh">浏览代表性工作</span>
+          <span class="i18n-en">Explore Research</span>
           <span class="mono btn-arrow" aria-hidden="true">↓</span>
         </a>
         <a class="btn btn-ghost" href={href('/join')}>
-          <span>加入与旁听</span>
+          <span class="i18n-zh">加入与旁听</span>
+          <span class="i18n-en">Join / Audit</span>
           <span class="mono btn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -54,37 +62,64 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     <div class="pillars-head">
       <div>
         <div class="section-eyebrow">INSIDE SJAI</div>
-        <h2 class="section-title">开源、算力与科研训练</h2>
+        <h2 class="section-title i18n-zh">开源、算力与科研训练</h2>
+        <h2 class="section-title i18n-en">Open Source, Compute &amp; Mentorship</h2>
       </div>
-      <a class="mono accent" href={href('/about')} style="font-size:.82rem">关于小组与导师 →</a>
+      <a class="mono accent" href={href('/about')} style="font-size:.82rem">
+        <span class="i18n-zh">关于小组与导师 →</span>
+        <span class="i18n-en">About Lab &amp; Faculty →</span>
+      </a>
     </div>
 
     <div class="pillars-grid">
       <a class="card pillar-card" href={href('/achievements')}>
         <div class="pillar-num mono grad-text">10,000+</div>
-        <div class="pillar-title">开源社区 Stars</div>
-        <p class="pillar-desc">
+        <div class="pillar-title i18n-zh">开源社区 Stars</div>
+        <div class="pillar-title i18n-en">Open-Source Stars</div>
+        <p class="pillar-desc i18n-zh">
           持续开源 mini-AlphaStar、HierNet-SC2、Thought-SC2 等完整训练与实验代码，配套技术专栏阅读超 100 万次。
         </p>
-        <span class="mono accent pillar-more">全部成果与论文 →</span>
+        <p class="pillar-desc i18n-en">
+          Full training pipelines for mini-AlphaStar, HierNet-SC2, and Thought-SC2 open-sourced on GitHub &amp; Gitee, with 1M+ technical blog views.
+        </p>
+        <span class="mono accent pillar-more">
+          <span class="i18n-zh">全部成果与论文 →</span>
+          <span class="i18n-en">All Publications →</span>
+        </span>
       </a>
 
       <a class="card pillar-card" href={href('/about')}>
-        <div class="pillar-num mono grad-text">4 台</div>
-        <div class="pillar-title">专属 GPU 训练集群</div>
-        <p class="pillar-desc">
+        <div class="pillar-num mono grad-text i18n-zh">4 台</div>
+        <div class="pillar-num mono grad-text i18n-en">4 Servers</div>
+        <div class="pillar-title i18n-zh">专属 GPU 训练集群</div>
+        <div class="pillar-title i18n-en">Dedicated GPU Cluster</div>
+        <p class="pillar-desc i18n-zh">
           学院配备 GPU 服务器集群，让本科生直接在真实算力环境下开展强化学习、多智能体与大模型优化实验。
         </p>
-        <span class="mono accent pillar-more">了解实验环境 →</span>
+        <p class="pillar-desc i18n-en">
+          In-house GPU cluster supporting undergraduate experiments in reinforcement learning, multi-agent systems, and LLM optimization.
+        </p>
+        <span class="mono accent pillar-more">
+          <span class="i18n-zh">了解实验环境 →</span>
+          <span class="i18n-en">Lab Infrastructure →</span>
+        </span>
       </a>
 
       <a class="card pillar-card" href={href('/program')}>
-        <div class="pillar-num mono grad-text">双周</div>
-        <div class="pillar-title">跨校混编组会机制</div>
-        <p class="pillar-desc">
+        <div class="pillar-num mono grad-text i18n-zh">双周</div>
+        <div class="pillar-num mono grad-text i18n-en">Bi-Weekly</div>
+        <div class="pillar-title i18n-zh">跨校混编组会机制</div>
+        <div class="pillar-title i18n-en">Cross-University Seminars</div>
+        <p class="pillar-desc i18n-zh">
           本校本科生与南京大学、南京理工大学研究生同台研讨，实行研讨班与 DRSL 深造组两级流动培养。
         </p>
-        <span class="mono accent pillar-more">查看培养体系 →</span>
+        <p class="pillar-desc i18n-en">
+          Joint seminars with graduate students from NJU and NJUST, featuring a two-tier progression from Seminar to the DRSL research track.
+        </p>
+        <span class="mono accent pillar-more">
+          <span class="i18n-zh">查看培养体系 →</span>
+          <span class="i18n-en">Training Program →</span>
+        </span>
       </a>
     </div>
   </section>
@@ -94,18 +129,24 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     <div class="card closing-band">
       <div>
         <div class="section-eyebrow" style="margin-bottom:.5rem">OPEN &amp; TRANSPARENT</div>
-        <h2 class="closing-title">全程不收费 · 欢迎先旁听再决定是否加入</h2>
-        <p class="muted closing-desc">
+        <h2 class="closing-title i18n-zh">全程不收费 · 欢迎先旁听再决定是否加入</h2>
+        <h2 class="closing-title i18n-en">Zero Tuition · Audit a Seminar Before Joining</h2>
+        <p class="muted closing-desc i18n-zh">
           面向对 AI 算法有真实兴趣的大一新生（不限专业），线上面试不考算法题，完整制度见公开章程。
+        </p>
+        <p class="muted closing-desc i18n-en">
+          Open to undergraduates of all majors with genuine curiosity in AI algorithms. No coding exam required for interviews.
         </p>
       </div>
       <div class="closing-actions">
         <a class="btn btn-primary" href={href('/join')}>
-          <span>申请加入 / 旁听</span>
+          <span class="i18n-zh">申请加入 / 旁听</span>
+          <span class="i18n-en">Apply / Audit</span>
           <span class="mono btn-arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn btn-ghost" href={href('/charter')}>
-          <span>公开章程</span>
+          <span class="i18n-zh">公开章程</span>
+          <span class="i18n-en">Public Charter</span>
         </a>
       </div>
     </div>
@@ -138,10 +179,7 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     filter: saturate(0.55) brightness(1.15);
   }
 
-  .hero-content {
-    position: relative;
-    z-index: 2;
-  }
+  .hero-content { position: relative; z-index: 2; }
   .hero-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -193,85 +231,30 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     margin: 1.65rem 0 0;
     color: rgb(var(--fg) / 0.82);
   }
-  .hero-cta {
-    display: flex;
-    gap: .9rem;
-    flex-wrap: wrap;
-    margin-top: 2.5rem;
-  }
+  .hero-cta { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2.5rem; }
 
-  .lab-pillars {
-    padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
-  }
+  .lab-pillars { padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem); }
   .pillars-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 1.9rem;
-    flex-wrap: wrap;
-    gap: .8rem;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 1.9rem; flex-wrap: wrap; gap: .8rem;
   }
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.15rem;
-  }
-  .pillar-card {
-    padding: 1.9rem;
-    display: flex;
-    flex-direction: column;
-    min-height: 230px;
-  }
-  .pillar-num {
-    font-size: clamp(1.9rem, 3vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -.03em;
-  }
-  .pillar-title {
-    font-size: 1.06rem;
-    font-weight: 600;
-    margin-top: .75rem;
-  }
-  .pillar-desc {
-    font-size: .87rem;
-    color: rgb(var(--muted));
-    line-height: 1.7;
-    margin: .55rem 0 1.3rem;
-    flex: 1;
-  }
-  .pillar-more {
-    font-size: .78rem;
-  }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  .pillar-card { padding: 1.9rem; display: flex; flex-direction: column; min-height: 230px; }
+  .pillar-num { font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+  .pillar-title { font-size: 1.06rem; font-weight: 600; margin-top: .75rem; }
+  .pillar-desc { font-size: .87rem; color: rgb(var(--muted)); line-height: 1.7; margin: .55rem 0 1.3rem; flex: 1; }
+  .pillar-more { font-size: .78rem; }
 
-  .closing-section {
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
+  .closing-section { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
   .closing-band {
     padding: clamp(2rem, 4vw, 3rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
     background: linear-gradient(135deg, rgb(var(--accent) / 0.09), rgb(var(--panel) / 0.85) 55%, rgb(var(--accent2) / 0.08));
   }
-  .closing-title {
-    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-    font-weight: 600;
-    letter-spacing: -.025em;
-    margin: 0;
-  }
-  .closing-desc {
-    font-size: .92rem;
-    margin: .6rem 0 0;
-    max-width: 560px;
-  }
-  .closing-actions {
-    display: flex;
-    gap: .8rem;
-    flex-wrap: wrap;
-  }
+  .closing-title { font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 600; letter-spacing: -.025em; margin: 0; }
+  .closing-desc { font-size: .92rem; margin: .6rem 0 0; max-width: 560px; }
+  .closing-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
     .pillars-grid { grid-template-columns: 1fr; }
