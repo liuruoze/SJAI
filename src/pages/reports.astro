@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const reports = (await getCollection('reports')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const categories = [...new Set(['强化学习', '多智能体', '视觉', '大模型与代码智能'])];
+---
+<BaseLayout title="研讨班报告库" description="SJAI 研讨班往期论文分享报告，按年份与方向标签检索。">
+
+  <section class="wrap section" style="padding-bottom:2rem">
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">REPORTS / 研讨班报告库</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">轮流报告，持续沉淀</h1>
+    <p style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
+      研讨班实行轮流报告制度，每次由一名成员讲解一篇论文。报告以讲清楚为准：页数少、图表多、公式少、讲清问题与方法。
+    </p>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem" id="catbar">
+      <button class="cat-filter badge badge-accent mono" data-cat="all">ALL</button>
+      {categories.map((c) => <button class="cat-filter badge mono" data-cat={c}>{c}</button>)}
+    </div>
+    <p class="mono muted" style="font-size:.7rem;margin-top:1rem">⌘K / Ctrl+K 全站检索 · 维护方法见仓库根目录 HOW_TO_ADD_REPORT.md</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:2rem">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem" class="report-grid">
+      {reports.map((r) => (
+        <article class="card report-item" data-cat={r.data.category} style="padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;align-items:center">
+            <span class="badge mono">{r.data.category}</span>
+            <span class="mono muted" style="font-size:.72rem">{r.data.date}</span>
+          </div>
+          <h3 style="font-size:1.05rem;font-weight:600;margin:.9rem 0 .5rem;line-height:1.45">{r.data.title}</h3>
+          <p class="muted" style="font-size:.87rem">{r.data.summary}</p>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem">
+            {r.data.sample && <span class="badge mono" style="border-color:rgb(var(--accent)/.4);color:rgb(var(--accent))">示例 · 待补充</span>}
+            {r.data.tags.map((t) => <span class="badge mono">{t}</span>)}
+          </div>
+          <div class="mono muted" style="font-size:.7rem;margin-top:1rem;border-top:1px solid rgb(var(--line)/var(--line-alpha));padding-top:.7rem">
+            SPEAKER: {r.data.publicName ? r.data.speaker : 'SJAI 本科生 / DRSL 成员'}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('.cat-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = (btn as HTMLElement).dataset.cat;
+        document.querySelectorAll('.cat-filter').forEach((b) => b.classList.toggle('badge-accent', b === btn));
+        document.querySelectorAll('.report-item').forEach((item) => {
+          const c = (item as HTMLElement).dataset.cat;
+          (item as HTMLElement).style.display = (cat === 'all' || c === cat) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  @media (max-width: 760px) { .report-grid { grid-template-columns: 1fr !important; } }
+</style>

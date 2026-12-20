@@ -1,0 +1,25 @@
+---
+interface Props { headings: { slug: string; text: string }[]; }
+const { headings } = Astro.props;
+---
+<aside class="toc" style="position:sticky;top:96px;align-self:start;min-width:180px">
+  <div class="mono muted" style="font-size:.68rem;letter-spacing:.1em;margin-bottom:.8rem">ON THIS PAGE</div>
+  <nav id="toc-nav">
+    {headings.map((h) => <a href={`#${h.slug}`} data-slug={h.slug}>{h.text}</a>)}
+  </nav>
+</aside>
+<script>
+  (function () {
+    const links = Array.from(document.querySelectorAll('#toc-nav a')) as HTMLAnchorElement[];
+    if (!links.length) return;
+    const targets = links.map((a) => document.getElementById(a.dataset.slug || '')).filter(Boolean) as HTMLElement[];
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.classList.toggle('active', a.dataset.slug === e.target.id));
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    targets.forEach((t) => obs.observe(t));
+  })();
+</script>

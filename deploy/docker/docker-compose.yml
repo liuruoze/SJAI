@@ -1,0 +1,39 @@
+services:
+  sjai-web:
+    # 非 root 镜像，进一步降低容器逃逸风险
+    image: nginxinc/nginx-unprivileged:alpine
+    container_name: sjai-web
+    ports:
+      # 仅绑定内网 IP（不监听 0.0.0.0），即使服务器存在公网网卡也不会暴露到公网。
+      # 可用 SJAI_BIND_IP 覆盖；WEB_PORT 默认 8080，被占时改 8088。
+      - "${SJAI_BIND_IP:?请通过环境变量设置服务器内网 IP（如 10.x.x.222）}:${WEB_PORT:-8080}:8080"
+    volumes:
+      # 本地构建好的静态产物，强制只读挂载
+      - /srv/sjai-web/dist:/usr/share/nginx/html:ro
+      # 安全加固配置，只读
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    tmpfs:
+      # mode=1777 确保非 root（UID 101）可写，避免 nginx 启动报权限错
+      # pid 已配置到 /tmp/nginx.pid，无需再挂 /var/run
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+      - /var/cache/nginx:rw,noexec,nosuid,size=32m,mode=1777
+    read_only: true
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - sjai-net
+
+networks:
+  sjai-net:
+    driver: bridge

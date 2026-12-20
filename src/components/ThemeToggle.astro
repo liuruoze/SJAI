@@ -1,0 +1,22 @@
+<button id="theme-toggle" class="btn btn-ghost" style="padding:.45rem .7rem;font-size:.8rem" aria-label="切换主题">
+  <span id="theme-icon" class="mono">◐</span>
+  <span id="theme-label" class="mono" style="font-size:.7rem">DARK</span>
+</button>
+<script is:inline>
+  (function(){
+    const root = document.documentElement;
+    const saved = localStorage.getItem('sjai-theme');
+    // 无缓存时默认 Deep Dark，不跟随系统浅色
+    const dark = saved ? saved === 'dark' : true;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    const label = document.getElementById('theme-label');
+    const icon = document.getElementById('theme-icon');
+    function paint(){ const isDark = root.dataset.theme === 'dark'; if(label) label.textContent = isDark ? 'DARK' : 'LIGHT'; if(icon) icon.textContent = isDark ? '◐' : '◑'; }
+    paint();
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('sjai-theme', root.dataset.theme);
+      paint();
+    });
+  })();
+</script>

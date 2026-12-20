@@ -1,0 +1,669 @@
+---
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const img = (name: string) => `${base}/images/showcase/${name}`;
+const href = (p: string) => (p === '/' ? `${base}/` : `${base}${p.replace(/\/$/, '')}/`);
+
+const projects = [
+  {
+    id: 'mini-alphastar',
+    no: '01',
+    tab: 'mini-AlphaStar',
+    tag: 'IEEE ToG 2023 · JAIR 2022',
+    title: 'mini-AlphaStar 与 AlphaStar 深度剖析',
+    summary:
+      '针对 AlphaStar 闭源且算力门槛高的问题，从零复现可在单机商业服务器训练的可伸缩原型，在 564 维原始动作空间打通监督与强化学习闭环；首次系统剖析 AlphaStar 90 场官方对局录像，揭示其五大核心短板。',
+    stats: [
+      { v: '48 CPU · 8 GPU', k: '单机可训练原型（对比 4200 CPU / 32 TPU）' },
+      { v: '564 维', k: '原始动作空间端到端学习' },
+    ],
+    primaryImg: img('mini-alphastar.webp'),
+    primaryLabel: '对局实景',
+    primaryCaption: 'Fig. 13 · mini-AlphaStar 在星际争霸 II 对局 14:00 自主运营与集结部队实景',
+    archImg: img('mini-as-arch.webp'),
+    archLabel: '系统架构',
+    archCaption: 'Fig. 8 · mini-AlphaStar 监督学习、强化学习与多智能体联赛整体架构',
+    repoUrl: 'https://github.com/liuruoze/mini-AlphaStar',
+    repoLabel: 'GitHub 开源仓库',
+  },
+  {
+    id: 'hiernet-sc2',
+    no: '02',
+    tab: 'HierNet-SC2',
+    tag: 'JAIR 2022 · AAAI 2019',
+    title: '多级分层网络与宏动作自动提取',
+    summary:
+      '利用序列模式挖掘从专家轨迹中自动提取宏动作，结合模块化三层分层强化学习架构（HierNet），将状态空间与长时决策大幅压缩，在单机 4 GPU 算力下攻克完整对局并击败全部作弊级内置 AI。',
+    stats: [
+      { v: '96% / 97% / 94%', k: '对抗 Level-8 / 9 / 10 作弊级 AI 胜率' },
+      { v: '单机 4 GPU', k: '普通商业服务器完整训练' },
+    ],
+    primaryImg: img('hiernet-sc2.webp'),
+    primaryLabel: '战术实景',
+    primaryCaption: 'Fig. 5 · HierNet-SC2 自主习得的 Stalker Timing 协同进攻战术实景',
+    archImg: img('hiernet-arch.webp'),
+    archLabel: '三层架构',
+    archCaption: 'Fig. 18 · Controller → Base / Battle → Tech / Pop / Fight 最终三层分层架构',
+    repoUrl: 'https://github.com/liuruoze/HierNet-SC2',
+    repoLabel: 'GitHub 开源仓库',
+  },
+  {
+    id: 'thought-game',
+    no: '03',
+    tab: 'Thought-Game',
+    tag: 'IEEE ToG 2022',
+    title: '抽象前向模型（Thought-Game）与 XfrNet',
+    summary:
+      '借鉴人类玩家的思维推演方式，构造轻量抽象前向模型进行自适应课程预训练，再经由 XfrNet 迁移至状态与动作空间不对等的真实游戏环境，将达到 99% 胜率的训练时间压缩至约一小时。',
+    stats: [
+      { v: '1.08 小时', k: '单机达成对 Level-7 内置 AI 99% 胜率' },
+      { v: '~100× 提速', k: '训练时间较此前同类方法显著缩短' },
+    ],
+    primaryImg: img('sc2-battle-glow.webp'),
+    primaryLabel: '对抗场景',
+    primaryCaption: 'StarCraft II 高维实时对抗环境：大规模单位协同、资源与多线决策',
+    archImg: img('xfrnet-arch.webp'),
+    archLabel: 'XfrNet 架构',
+    archCaption: 'Fig. 7 · XfrNet 异构状态/动作空间迁移网络（ResNet-18 小地图编码 + 加权融合）',
+    repoUrl: 'https://github.com/liuruoze/Thought-SC2',
+    repoLabel: 'GitHub 开源仓库',
+  },
+  {
+    id: 'real-world-ai',
+    no: '04',
+    tab: '现实复杂决策',
+    tag: 'ICARCE 2026 · AMMCS 2025 · 国家软著',
+    title: '从博弈游戏走向真实世界决策',
+    summary:
+      '将大规模强化学习框架延伸至非完美信息兵棋推演与水库调度优化：在复杂兵棋环境中将智能指挥官胜率从 0% 提升至 86%–90%；在四川真实水库调度中验证加速收敛并完成软件著作权工程封装。',
+    stats: [
+      { v: '86%–90%', k: '兵棋智能指挥官胜率（基线方法 0%）' },
+      { v: '国家软著', k: '深度强化学习水库调度优化软件' },
+    ],
+    primaryImg: img('wargame-map.webp'),
+    primaryLabel: '兵棋推演',
+    primaryCaption: '图 5-27 · 非完美信息多算子兵棋对抗推演环境示意图',
+    archImg: img('alphastar-battle.webp'),
+    archLabel: '微操剖析',
+    archCaption: 'Fig. 11 · 高精度多单位微操作与时序决策分析实景',
+    repoUrl: '',
+    repoLabel: '',
+    lightFramePrimary: true,
+  },
+];
+---
+
+<section id="showcase" class="showcase-section wrap">
+  <div class="showcase-intro">
+    <div class="section-eyebrow">FEATURED RESEARCH</div>
+    <h2 class="showcase-heading">代表性研究与系统</h2>
+    <p class="showcase-lead muted">向下滚动浏览小组核心工作，右侧视图与标签将同步切换。</p>
+  </div>
+
+  <div class="showcase-grid" id="showcase-root">
+    <!-- 左侧：舒展的叙事章节（滚动触发切换） -->
+    <div class="showcase-steps">
+      {projects.map((p, idx) => (
+        <article
+          class={`showcase-step ${idx === 0 ? 'is-active' : ''}`}
+          data-step-index={idx}
+          id={`work-${p.id}`}
+        >
+          <div class="step-meta">
+            <span class="mono accent step-no">{p.no}</span>
+            <span class="step-tag mono">{p.tag}</span>
+          </div>
+
+          <h3 class="step-title">{p.title}</h3>
+          <p class="step-summary">{p.summary}</p>
+
+          <!-- 移动端专属内联图片（桌面端由右侧 sticky 舞台统一承载） -->
+          <div class="mobile-media">
+            <div class={`media-shell ${p.lightFramePrimary ? 'is-light-plate' : ''}`}>
+              <img src={p.primaryImg} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <div class="mono muted mobile-cap">{p.primaryCaption}</div>
+          </div>
+
+          <div class="step-stats">
+            {p.stats.map((st) => (
+              <div class="step-stat">
+                <div class="stat-val mono">{st.v}</div>
+                <div class="stat-key">{st.k}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="step-links">
+            {p.repoUrl && (
+              <a class="step-link mono" href={p.repoUrl} target="_blank" rel="noopener noreferrer">
+                {p.repoLabel} ↗
+              </a>
+            )}
+            <a class="step-link muted-link mono" href={href('/achievements')}>
+              论文与成果详情 →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- 右侧：DeepMind 风格 Sticky 悬浮视窗 + 顶部动态切换标签栏 -->
+    <div class="showcase-sticky-col">
+      <div class="sticky-stage">
+        <!-- 顶部动态切换标签页 -->
+        <div class="stage-tabs" role="tablist" aria-label="代表性研究切换">
+          {projects.map((p, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class={`stage-tab mono ${idx === 0 ? 'is-active' : ''}`}
+              data-tab-index={idx}
+            >
+              <span class="tab-num">{p.no}</span>
+              <span class="tab-label">{p.tab}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- 主图像视窗（交叉淡入 + 实景/架构双视图切换） -->
+        <div class="stage-viewport">
+          {projects.map((p, idx) => (
+            <div
+              class={`stage-slide ${idx === 0 ? 'is-active' : ''}`}
+              data-slide-index={idx}
+              data-mode="primary"
+            >
+              <!-- 实景图 -->
+              <div class={`slide-layer layer-primary ${p.lightFramePrimary ? 'plate-light' : ''}`}>
+                <img src={p.primaryImg} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} />
+              </div>
+
+              <!-- 论文架构图 / 补充视图 -->
+              <div class={`slide-layer layer-arch ${p.id === 'real-world-ai' ? '' : 'plate-light'}`}>
+                <img src={p.archImg} alt={`${p.title} 架构图`} loading="lazy" />
+              </div>
+
+              <div class="slide-scrim" aria-hidden="true"></div>
+
+              <!-- 右上角轻量切换胶囊：实景 / 架构 -->
+              <div class="mode-switch" role="group" aria-label="切换实景与架构图">
+                <button type="button" class="mode-btn mono is-on" data-set-mode="primary">{p.primaryLabel}</button>
+                <button type="button" class="mode-btn mono" data-set-mode="arch">{p.archLabel}</button>
+              </div>
+
+              <!-- 底部极简图注 -->
+              <div class="slide-hud">
+                <div class="hud-top">
+                  <span class="mono accent hud-badge">{p.tag}</span>
+                  <span class="mono muted hud-counter">{p.no} / 04</span>
+                </div>
+                <p class="hud-caption" data-cap-primary={p.primaryCaption} data-cap-arch={p.archCaption}>
+                  {p.primaryCaption}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- 底部柔和进度指示条 -->
+        <div class="stage-progress" aria-hidden="true">
+          <div class="stage-progress-fill" id="showcase-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('showcase-root');
+    if (!root) return;
+
+    const steps = Array.from(root.querySelectorAll('.showcase-step')) as HTMLElement[];
+    const tabs = Array.from(root.querySelectorAll('.stage-tab')) as HTMLButtonElement[];
+    const slides = Array.from(root.querySelectorAll('.stage-slide')) as HTMLElement[];
+    const fill = document.getElementById('showcase-progress-fill');
+
+    let current = 0;
+
+    function activate(index: number) {
+      if (index < 0 || index >= steps.length) return;
+      current = index;
+      steps.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      tabs.forEach((btn, i) => {
+        const on = i === index;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      if (fill) {
+        fill.style.width = `${((index + 1) / steps.length) * 100}%`;
+      }
+    }
+
+    // 1. 滚动同步：以视口中上部（42%）为锚点判断当前章节，丝滑且无抖动
+    let ticking = false;
+    function syncOnScroll() {
+      ticking = false;
+      const anchor = window.innerHeight * 0.42;
+      let bestIdx = current;
+      let bestDist = Infinity;
+      steps.forEach((step, i) => {
+        const rect = step.getBoundingClientRect();
+        const mid = rect.top + rect.height * 0.38;
+        const dist = Math.abs(mid - anchor);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+      if (bestIdx !== current) activate(bestIdx);
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncOnScroll);
+        }
+      },
+      { passive: true }
+    );
+
+    // 2. 点击右侧上方标签页：立即切换视图并平滑滚动到对应项目说明
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.tabIndex || 0);
+        activate(idx);
+        const target = steps[idx];
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY - 120;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // 3. 每个视窗内的「实景 / 架构图」双模式切换
+    slides.forEach((slide) => {
+      const capEl = slide.querySelector('.hud-caption') as HTMLElement | null;
+      const modeBtns = Array.from(slide.querySelectorAll('.mode-btn')) as HTMLButtonElement[];
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.setMode || 'primary';
+          slide.dataset.mode = mode;
+          modeBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+          if (capEl) {
+            capEl.textContent =
+              mode === 'arch' ? capEl.dataset.capArch || '' : capEl.dataset.capPrimary || '';
+          }
+        });
+      });
+    });
+
+    activate(0);
+  })();
+</script>
+
+<style>
+  .showcase-section {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+  .showcase-intro {
+    max-width: 640px;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .showcase-heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .showcase-lead {
+    font-size: 1rem;
+    margin: .9rem 0 0;
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(2.2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* 左侧滚动章节 */
+  .showcase-steps {
+    display: flex;
+    flex-direction: column;
+  }
+  .showcase-step {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 0;
+    border-top: 1px solid rgb(var(--line) / 0.08);
+    opacity: .34;
+    transition: opacity .45s cubic-bezier(.22, 1, .36, 1), border-color .45s ease;
+  }
+  .showcase-step:first-child {
+    border-top: 0;
+    padding-top: 1rem;
+  }
+  .showcase-step.is-active {
+    opacity: 1;
+    border-top-color: rgb(var(--accent) / 0.3);
+  }
+
+  .step-meta {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: 1.1rem;
+  }
+  .step-no {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+  .step-tag {
+    font-size: .7rem;
+    letter-spacing: .06em;
+    color: rgb(var(--muted));
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--line) / 0.12);
+    background: rgb(var(--line) / 0.03);
+  }
+  .step-title {
+    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+    font-weight: 600;
+    letter-spacing: -.028em;
+    line-height: 1.24;
+    margin: 0;
+  }
+  .step-summary {
+    font-size: .96rem;
+    line-height: 1.8;
+    color: rgb(var(--muted));
+    margin: 1.1rem 0 0;
+    max-width: 500px;
+  }
+
+  .step-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgb(var(--line) / 0.08);
+  }
+  .stat-val {
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    color: rgb(var(--fg));
+    letter-spacing: -.02em;
+  }
+  .stat-key {
+    font-size: .78rem;
+    color: rgb(var(--muted));
+    margin-top: .25rem;
+    line-height: 1.5;
+  }
+
+  .step-links {
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    margin-top: 1.7rem;
+  }
+  .step-link {
+    font-size: .82rem;
+    color: rgb(var(--accent));
+    transition: opacity .2s ease;
+  }
+  .step-link:hover { opacity: .8; }
+  .muted-link { color: rgb(var(--muted)); }
+  .muted-link:hover { color: rgb(var(--fg)); }
+
+  .mobile-media { display: none; }
+
+  /* 右侧 Sticky 视窗 */
+  .showcase-sticky-col {
+    position: sticky;
+    top: 96px;
+  }
+  .sticky-stage {
+    border-radius: 24px;
+    border: 1px solid rgb(var(--line) / 0.11);
+    background: rgb(var(--panel) / 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: .85rem;
+    box-shadow: 0 28px 80px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  :root[data-theme='light'] .sticky-stage {
+    background: rgb(var(--panel) / 0.95);
+    box-shadow: 0 20px 60px rgb(15 23 42 / 0.08);
+  }
+
+  /* 右侧上方同步切换标签栏 */
+  .stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .35rem;
+    padding: .3rem;
+    margin-bottom: .75rem;
+    border-radius: 16px;
+    background: rgb(var(--ink) / 0.55);
+    border: 1px solid rgb(var(--line) / 0.07);
+  }
+  :root[data-theme='light'] .stage-tabs {
+    background: rgb(var(--panel-elevated) / 0.9);
+  }
+  .stage-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .38rem;
+    padding: .56rem .45rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgb(var(--muted));
+    font-size: .72rem;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all .28s cubic-bezier(.22, 1, .36, 1);
+  }
+  .stage-tab:hover {
+    color: rgb(var(--fg));
+  }
+  .stage-tab.is-active {
+    background: rgb(var(--panel-elevated));
+    border-color: rgb(var(--accent) / 0.38);
+    color: rgb(var(--fg));
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  }
+  :root[data-theme='light'] .stage-tab.is-active {
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgb(15 23 42 / 0.08);
+  }
+  .tab-num {
+    color: rgb(var(--accent));
+    font-weight: 600;
+    font-size: .68rem;
+  }
+
+  /* 图像画框 */
+  .stage-viewport {
+    position: relative;
+    aspect-ratio: 16 / 10.6;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #050811;
+  }
+  .stage-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.03);
+    transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  .stage-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  .slide-layer {
+    position: absolute;
+    inset: 0;
+    transition: opacity .35s ease;
+  }
+  .slide-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .slide-layer.plate-light {
+    background: #f8fafc;
+    padding: 1.4rem 1.4rem 4.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide-layer.plate-light img {
+    object-fit: contain;
+    max-height: 100%;
+    border-radius: 8px;
+  }
+
+  .stage-slide[data-mode='primary'] .layer-primary { opacity: 1; }
+  .stage-slide[data-mode='primary'] .layer-arch { opacity: 0; pointer-events: none; }
+  .stage-slide[data-mode='arch'] .layer-primary { opacity: 0; pointer-events: none; }
+  .stage-slide[data-mode='arch'] .layer-arch { opacity: 1; }
+
+  .slide-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 8, 17, 0.22) 0%, transparent 28%, rgba(5, 8, 17, 0.12) 58%, rgba(5, 8, 17, 0.9) 100%);
+  }
+
+  /* 右上角实景 / 架构小切换 */
+  .mode-switch {
+    position: absolute;
+    top: .85rem;
+    right: .85rem;
+    z-index: 4;
+    display: inline-flex;
+    padding: .2rem;
+    border-radius: 999px;
+    background: rgba(6, 9, 17, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.72);
+    font-size: .68rem;
+    padding: .28rem .68rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .mode-btn.is-on {
+    background: #f8fafc;
+    color: #060911;
+    font-weight: 600;
+  }
+
+  .slide-hud {
+    position: absolute;
+    left: 1.15rem;
+    right: 1.15rem;
+    bottom: 1rem;
+    z-index: 4;
+  }
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .35rem;
+  }
+  .hud-badge { font-size: .68rem; letter-spacing: .08em; }
+  .hud-counter { font-size: .68rem; color: rgba(226, 232, 240, 0.7); }
+  .hud-caption {
+    margin: 0;
+    font-size: .82rem;
+    color: rgba(241, 245, 249, 0.92);
+    line-height: 1.45;
+  }
+
+  .stage-progress {
+    height: 2px;
+    margin-top: .75rem;
+    border-radius: 999px;
+    background: rgb(var(--line) / 0.08);
+    overflow: hidden;
+  }
+  .stage-progress-fill {
+    height: 100%;
+    width: 25%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(var(--accent-vivid)), rgb(var(--accent2)));
+    transition: width .45s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @media (max-width: 980px) {
+    .showcase-grid {
+      grid-template-columns: 1fr;
+    }
+    .showcase-sticky-col {
+      display: none;
+    }
+    .showcase-step {
+      min-height: auto;
+      opacity: 1;
+      padding: 2.2rem 0;
+    }
+    .mobile-media {
+      display: block;
+      margin-top: 1.35rem;
+    }
+    .media-shell {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgb(var(--line) / 0.12);
+      aspect-ratio: 16 / 10;
+      background: #050811;
+    }
+    .media-shell.is-light-plate {
+      background: #f8fafc;
+      padding: .5rem;
+    }
+    .media-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+    }
+    .media-shell.is-light-plate img {
+      object-fit: contain;
+    }
+    .mobile-cap {
+      font-size: .72rem;
+      margin-top: .55rem;
+    }
+  }
+</style>

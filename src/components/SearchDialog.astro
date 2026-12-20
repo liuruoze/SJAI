@@ -1,0 +1,60 @@
+<button id="search-trigger" class="nav-link" style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer">
+  <span aria-hidden="true">⌕</span><span>搜索</span>
+  <span class="mono" style="font-size:.62rem;border:1px solid rgb(var(--line)/.15);border-radius:4px;padding:.05rem .3rem;color:rgb(var(--muted))">⌘K</span>
+</button>
+
+<div id="search-dialog" hidden role="dialog" aria-modal="true" aria-label="全站搜索">
+  <div class="search-box">
+    <input id="search-input" type="text" placeholder="搜索章程、成果、报告库…" autocomplete="off" />
+    <div id="search-results"><div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">输入关键词开始检索</div></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const dialog = document.getElementById('search-dialog');
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
+    const results = document.getElementById('search-results');
+    const trigger = document.getElementById('search-trigger');
+    if (!dialog || !input || !results || !trigger) return;
+
+    let pagefind: any = null;
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+    const pfPath = new URL(`${base}/pagefind/pagefind.js`, location.origin).href;
+
+    async function ensure() {
+      if (pagefind) return pagefind;
+      try {
+        pagefind = await import(/* @vite-ignore */ pfPath);
+        await pagefind.init();
+      } catch (e) { pagefind = false; }
+      return pagefind;
+    }
+
+    let timer: number | undefined;
+    async function run(q: string) {
+      if (!q.trim()) { results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">输入关键词开始检索</div>'; return; }
+      const pf = await ensure();
+      if (!pf) { results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">搜索索引尚未生成，请在构建后使用。</div>'; return; }
+      const search = await pf.search(q);
+      const items = search.results.slice(0, 8);
+      if (!items.length) { results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">未找到匹配内容</div>'; return; }
+      const html = await Promise.all(items.map(async (r: any) => {
+        const d = await r.data();
+        return `<a href="${d.url}"><div style="font-weight:500;font-size:.9rem">${d.meta?.title || '结果'}</div><div class="excerpt" style="font-size:.78rem;color:rgb(var(--muted));margin-top:.25rem">${d.excerpt || ''}</div></a>`;
+      }));
+      results!.innerHTML = html.join('');
+    }
+
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 180); });
+
+    function open() { dialog!.hidden = false; input!.value = ''; results!.innerHTML = '<div style="padding:1rem 1.2rem;color:rgb(var(--muted));font-size:.85rem">输入关键词开始检索</div>'; input!.focus(); }
+    function close() { dialog!.hidden = true; }
+    trigger.addEventListener('click', open);
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dialog!.hidden ? open() : close(); }
+      if (e.key === 'Escape' && !dialog!.hidden) close();
+    });
+  })();
+</script>

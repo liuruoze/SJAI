@@ -1,0 +1,40 @@
+---
+const items = [
+  { no: '01', k: '10+', label: '高水平论文', sub: 'AAAI / JAIR / IEEE ToG / Pattern Recognition', span: 'sm' },
+  { no: '02', k: '10,000+', label: '开源 Stars', sub: 'GitHub & Gitee 累计收藏', span: 'sm' },
+  { no: '03', k: '4', label: '台 GPU 服务器', sub: '学院专属 AI 训练服务器集群', span: 'sm' },
+  { no: '04', k: '双周', label: '组会制度', sub: '研讨班 + DRSL 交替运行', span: 'sm' },
+  { no: '05', k: '0', label: '费用公开承诺', sub: '全程不收取任何费用 · 规则透明公开', span: 'wide' },
+  { no: '06', k: '100万+', label: '技术博客阅读', sub: '代表作《神经网络浅讲》单篇 40 万+ 阅读', span: 'wide' },
+];
+---
+<div class="bento">
+  {items.map((it) => (
+    <div class={`card bento-item ${it.span === 'wide' ? 'col-span-2 bento-wide' : ''}`}>
+      <div class="bento-top">
+        <span class="mono muted bento-no">{it.no}</span>
+        <span class="bento-dot" aria-hidden="true"></span>
+      </div>
+      <div class="bento-val grad-text mono">{it.k}</div>
+      <div class="bento-label">{it.label}</div>
+      <div class="bento-sub">{it.sub}</div>
+    </div>
+  ))}
+</div>
+<style>
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .bento-item {
+    padding: 1.65rem 1.7rem;
+    min-height: 168px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .col-span-2 { grid-column: span 2; }
+  .bento-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem; }
+  .bento-no { font-size: .68rem; letter-spacing: .12em; opacity: .7; }
+  .bento-dot { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--accent) / 0.45); }
+  .bento-val { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; }
+  .bento-label { font-weight: 600; font-size: 1rem; margin-top: .55rem; }
+  .bento-sub { font-size: .78rem; color: rgb(var(--muted)); margin-top: .25rem; }
+  @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .bento { grid-template-columns: 1fr; } .col-span-2 { grid-column: span 1; } }
+</style>

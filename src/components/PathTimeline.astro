@@ -1,0 +1,39 @@
+---
+const steps = [
+  { code: '01', stage: 'ADMISSION', title: '报名与初评', desc: '投递简历，五维度材料初评（动机 / 基础 / 自驱力 / 表达 / 方向匹配）。', highlight: false },
+  { code: '02', stage: 'INTERVIEW', title: '线上面试', desc: '10–15 分钟，不考算法题；只看为什么想做、基础到哪、能不能坚持。', highlight: false },
+  { code: '03', stage: 'PROBATION', title: '第一学期试读', desc: '第一学期为试读期，完成第一次正式学术报告后转为正式成员。', highlight: false },
+  { code: '04', stage: 'SEMINAR', title: '研讨班（常规组）', desc: '双周论文研讨会，轮流报告，完成 ≥2 次正式报告获成员资格认定。', highlight: false },
+  { code: '05', stage: 'DRSL CORE', title: 'DRSL 深造组', desc: '8–12 人小规模精英培养，双周另有组会，以真实科研产出为核心。', highlight: true },
+  { code: '06', stage: 'OUTPUT', title: '四维成果闭环', desc: '论文 / 发明专利 / 软件著作权 / 毕业设计，一项工作协同推进。', highlight: true },
+];
+---
+<div class="path-grid">
+  {steps.map((s) => (
+    <div class={`card path-step ${s.highlight ? 'path-core' : ''}`}>
+      <div class="path-head">
+        <span class="mono accent path-code">{s.code}</span>
+        <span class="path-line" aria-hidden="true"></span>
+        <span class="mono muted path-stage">{s.stage}</span>
+      </div>
+      <div class="path-title">{s.title}</div>
+      <div class="path-desc">{s.desc}</div>
+    </div>
+  ))}
+</div>
+<style>
+  .path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .path-step { padding: 1.55rem 1.6rem; display: flex; flex-direction: column; }
+  .path-core { border-color: rgb(var(--accent) / 0.25); }
+  .path-head { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; }
+  .path-code {
+    font-size: .72rem; font-weight: 600; padding: .16rem .5rem; border-radius: 999px;
+    background: rgb(var(--accent) / 0.12); border: 1px solid rgb(var(--accent) / 0.3);
+  }
+  .path-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgb(var(--accent) / 0.3), rgb(var(--line) / 0.08)); }
+  .path-stage { font-size: .64rem; letter-spacing: .1em; }
+  .path-title { font-weight: 600; font-size: 1.02rem; margin-bottom: .45rem; }
+  .path-desc { font-size: .85rem; color: rgb(var(--muted)); line-height: 1.65; }
+  @media (max-width: 900px) { .path-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .path-grid { grid-template-columns: 1fr; } }
+</style>

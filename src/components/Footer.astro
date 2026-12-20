@@ -1,0 +1,43 @@
+---
+import { SITE, EMAILS } from '../config/site';
+import EmailCopy from './EmailCopy.astro';
+const year = new Date().getFullYear();
+const base = import.meta.env.BASE_URL || '/';
+function href(p: string) { return p === '/' ? base : base.replace(/\/$/, '') + p.replace(/\/$/, '') + '/'; }
+---
+<footer style="border-top:1px solid rgb(var(--line)/var(--line-alpha));padding:3rem 0 2rem;margin-top:4rem">
+  <div class="wrap footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:.6rem;font-weight:700">
+        <span class="mono accent" style="font-size:1.1rem">◈</span>{SITE.name}
+      </div>
+      <p class="muted" style="font-size:.85rem;max-width:320px;margin-top:.8rem">{SITE.tagline} · {SITE.org}</p>
+      <p class="mono muted" style="font-size:.68rem;margin-top:1rem">© {year} SJAI. BUILT FOR RESEARCH.</p>
+    </div>
+    <div>
+      <div class="mono muted" style="font-size:.7rem;letter-spacing:.08em;margin-bottom:.9rem">NAVIGATION</div>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.85rem">
+        <a href={href('/about')}>关于与导师</a>
+        <a href={href('/program')}>培养体系</a>
+        <a href={href('/achievements')}>研究成果</a>
+        <a href={href('/reports')}>报告库</a>
+        <a href={href('/charter')}>公开章程</a>
+        <a href={href('/join')}>加入我们</a>
+      </div>
+    </div>
+    <div>
+      <div class="mono muted" style="font-size:.7rem;letter-spacing:.08em;margin-bottom:.9rem">CONTACT</div>
+      <div style="display:flex;flex-direction:column;gap:.7rem">
+        {EMAILS.map((e) => <div><div class="mono muted" style="font-size:.66rem">{e.label}</div><EmailCopy user={e.user} domain={e.domain} /></div>)}
+      </div>
+      <p class="muted" style="font-size:.72rem;margin-top:1rem">邮箱以 JS 拼接呈现，点击即可复制。</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgb(var(--line)/var(--line-alpha));font-size:.72rem;color:rgb(var(--muted))">
+    本网站为对外公开版本，仅展示公开信息。成果与署名具体位次、组内激励办法等内部细则面向组内成员公布。往届培养成果展示不构成招新结果承诺。
+  </div>
+</footer>
+<style>
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>

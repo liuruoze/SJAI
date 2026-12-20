@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyButton from '../components/CopyButton.astro';
+import { getCollection } from 'astro:content';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const img = (name: string) => `${base}/images/showcase/${name}`;
+
+const all = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const papers = all.filter((p) => p.data.type === 'paper');
+const ip = all.filter((p) => p.data.type === 'patent' || p.data.type === 'software');
+const grow = all.filter((p) => p.data.type === 'award');
+const tags = [...new Set(all.flatMap((p) => p.data.tags))].slice(0, 14);
+const destinations = ['NVIDIA（美国总部）', '微软中国', '腾讯', '阿里巴巴', '华为'];
+
+const flagshipGallery = [
+  {
+    venue: 'IEEE Transactions on Games · 2023',
+    title: 'Revisiting of AlphaStar & mini-AlphaStar',
+    desc: '单机可训练 AlphaStar 开源原型与 90 场官方录像系统剖析。',
+    src: img('mini-alphastar.webp'),
+    repo: 'https://github.com/liuruoze/mini-AlphaStar',
+  },
+  {
+    venue: 'JAIR · 2022 / AAAI · 2019',
+    title: 'HierNet-SC2 多级分层强化学习',
+    desc: '三层分层架构 + 自动宏动作提取，单机 4 GPU 对 L8–L10 作弊 AI 胜率 94%–97%。',
+    src: img('hiernet-rush.webp'),
+    repo: 'https://github.com/liuruoze/HierNet-SC2',
+  },
+  {
+    venue: 'IEEE Transactions on Games · 2022',
+    title: 'Thought-Game & XfrNet',
+    desc: '抽象前向模型与异构空间迁移网络，1.08 小时达成 99% 胜率并推广至水库调度。',
+    src: img('xfrnet-arch.webp'),
+    repo: 'https://github.com/liuruoze/Thought-SC2',
+    lightPlate: true,
+  },
+];
+---
+<BaseLayout title="研究成果" description="SJAI 近年代表性论文、发明专利与软著、学生科研与竞赛产出、成员去向。">
+
+  <section class="wrap section" style="padding-bottom:2rem">
+    <div class="mono accent" style="font-size:.72rem;letter-spacing:.14em">ACHIEVEMENTS / 研究成果</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.03em;margin:.8rem 0 1.2rem">以真实产出为训练成效</h1>
+    <p style="font-size:1.05rem;max-width:760px;color:rgb(var(--fg)/.9)">
+      研究工作以论文为根，专利与软件著作权顺带申请，毕业设计顺带结题。以下为代表性开源系统、近年发表论文与人才培养成果。
+    </p>
+  </section>
+
+  <!-- 经典代表作图集 -->
+  <section class="wrap" style="padding-bottom:2.8rem">
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">导师代表性开源系统与顶刊工作 <span class="mono muted" style="font-size:.75rem">/ FOUNDATIONAL WORKS</span></h2>
+    <div class="gallery-grid">
+      {flagshipGallery.map((g) => (
+        <article class="card gallery-card">
+          <div class={`gallery-img ${g.lightPlate ? 'is-light' : ''}`}>
+            <img src={g.src} alt={g.title} loading="lazy" />
+          </div>
+          <div class="gallery-body">
+            <div class="mono accent" style="font-size:.68rem;letter-spacing:.06em">{g.venue}</div>
+            <h3 style="font-size:1rem;font-weight:600;margin:.45rem 0 .35rem;line-height:1.35">{g.title}</h3>
+            <p class="muted" style="font-size:.82rem;margin:0;line-height:1.6">{g.desc}</p>
+            <a class="mono accent" href={g.repo} target="_blank" rel="noopener noreferrer" style="display:inline-block;font-size:.74rem;margin-top:.85rem">
+              GitHub 仓库 ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:1.5rem">
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap" id="tagbar">
+      <button class="tag-filter badge badge-accent mono" data-tag="all">ALL</button>
+      {tags.map((t) => <button class="tag-filter badge mono" data-tag={t}>{t}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:2rem">
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">近期依托小组发表论文 <span class="mono muted" style="font-size:.75rem">/ {papers.length} PAPERS</span></h2>
+    <div style="display:flex;flex-direction:column;gap:.8rem" class="pub-list">
+      {papers.map((p) => (
+        <article class="card pub-item" data-tags={p.data.tags.join(',')} style="padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+            <span class="badge badge-accent mono">{p.data.typeLabel}</span>
+            <span class="mono muted" style="font-size:.72rem">{p.data.year}</span>
+          </div>
+          <h3 style="font-size:1.05rem;font-weight:600;margin:.9rem 0 .4rem;line-height:1.45">{p.data.title}</h3>
+          <div class="mono accent" style="font-size:.78rem">{p.data.venue}</div>
+          {p.data.authors && <div class="muted" style="font-size:.82rem;margin-top:.5rem">{p.data.authors}</div>}
+          {p.data.note && <div class="muted mono" style="font-size:.7rem;margin-top:.35rem">[{p.data.note}]</div>}
+          {p.data.bibtex && (
+            <div style="margin-top:1rem;display:flex;align-items:center;gap:.7rem">
+              <CopyButton text={p.data.bibtex} label="Copy BibTeX" class="badge mono" />
+              <span class="mono muted" style="font-size:.66rem">标准引用格式</span>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:2rem">
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">发明专利与软著 <span class="mono muted" style="font-size:.75rem">/ INTELLECTUAL PROPERTY</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem" class="two-col">
+      {ip.map((p) => (
+        <article class="card pub-item" data-tags={p.data.tags.join(',')} style="padding:1.4rem">
+          <span class="badge mono">{p.data.typeLabel}</span>
+          <h3 style="font-size:.98rem;font-weight:600;margin:.8rem 0 .4rem;line-height:1.45">{p.data.title}</h3>
+          <div class="mono accent" style="font-size:.75rem">{p.data.venue}</div>
+          {p.data.note && <div class="muted" style="font-size:.8rem;margin-top:.4rem">{p.data.note}</div>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:2rem">
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">学生科研与竞赛 <span class="mono muted" style="font-size:.75rem">/ TRAINING OUTCOMES</span></h2>
+    <div style="display:flex;flex-direction:column;gap:.8rem">
+      {grow.map((p) => (
+        <article class="card pub-item" data-tags={p.data.tags.join(',')} style="padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+            <span class="badge mono">{p.data.typeLabel}</span>
+            <span class="mono muted" style="font-size:.72rem">{p.data.year}</span>
+          </div>
+          <h3 style="font-size:1.02rem;font-weight:600;margin:.8rem 0 .4rem">{p.data.title}</h3>
+          <div class="muted" style="font-size:.86rem">{p.data.venue}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:2rem">
+    <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.2rem">成员去向 <span class="mono muted" style="font-size:.75rem">/ ALUMNI</span></h2>
+    <div class="card" style="padding:1.6rem">
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        {destinations.map((d) => <span class="badge badge-accent mono" style="font-size:.78rem;padding:.4rem .8rem">{d}</span>)}
+      </div>
+      <p class="muted" style="font-size:.78rem;margin-top:1rem">往届培养成果展示，不构成招新结果承诺。组内提供训练、资源与推荐，但不承诺升学就业结果。</p>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('.tag-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = (btn as HTMLElement).dataset.tag;
+        document.querySelectorAll('.tag-filter').forEach((b) => b.classList.toggle('badge-accent', b === btn));
+        document.querySelectorAll('.pub-item').forEach((item) => {
+          const tags = ((item as HTMLElement).dataset.tags || '').split(',');
+          (item as HTMLElement).style.display = (tag === 'all' || tags.includes(tag || '')) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .gallery-card { display: flex; flex-direction: column; }
+  .gallery-img { aspect-ratio: 16 / 10; background: #050811; overflow: hidden; border-bottom: 1px solid rgb(var(--line) / 0.08); }
+  .gallery-img.is-light { background: #f8fafc; padding: .6rem; }
+  .gallery-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .gallery-img.is-light img { object-fit: contain; }
+  .gallery-card:hover .gallery-img img { transform: scale(1.03); }
+  .gallery-body { padding: 1.25rem 1.35rem 1.4rem; }
+  @media (max-width: 900px) { .gallery-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .two-col { grid-template-columns: 1fr !important; } }
+</style>

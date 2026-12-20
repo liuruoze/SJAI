@@ -1,0 +1,24 @@
+---
+interface Props { user: string; domain: string; label?: string; }
+const { user, domain } = Astro.props;
+---
+<!-- 邮箱不明文出现在 DOM，运行时由 JS 从 data 属性拼接；无 mailto 链接 -->
+<button class="email-copy" data-user={user} data-domain={domain} title="点击复制邮箱">
+  <span class="email-text mono">[ 点击显示并复制邮箱 ]</span>
+</button>
+<script>
+  import { copyText, showToast } from '../scripts/clipboard';
+  document.querySelectorAll('.email-copy').forEach((btn) => {
+    const el = btn as HTMLElement;
+    const email = `${el.dataset.user || ''}@${el.dataset.domain || ''}`;
+    const textEl = el.querySelector('.email-text');
+    const reveal = () => { if (textEl) textEl.textContent = email; };
+    el.addEventListener('mouseenter', reveal);
+    el.addEventListener('focus', reveal);
+    el.addEventListener('click', async () => {
+      reveal();
+      const ok = await copyText(email);
+      showToast(ok ? `邮箱已复制：${email}` : '已显示，请手动复制');
+    });
+  });
+</script>

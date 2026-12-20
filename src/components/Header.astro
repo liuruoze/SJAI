@@ -1,0 +1,82 @@
+---
+import { NAV, SITE } from '../config/site';
+import ThemeToggle from './ThemeToggle.astro';
+import SearchDialog from './SearchDialog.astro';
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL || '/';
+function href(p: string) { return p === '/' ? base : base.replace(/\/$/, '') + p.replace(/\/$/, '') + '/'; }
+function active(p: string) {
+  if (p === '/') return path === base || path === base.replace(/\/$/, '') + '/';
+  return path.startsWith(base.replace(/\/$/, '') + p);
+}
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href={href('/')} class="brand">
+      <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sjai-mark" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="55%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+          </linearGradient>
+        </defs>
+        <path d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z" stroke="url(#sjai-mark)" stroke-width="1.6" />
+        <circle cx="12" cy="12" r="3.2" fill="url(#sjai-mark)" />
+      </svg>
+      <span class="brand-name">{SITE.name}</span>
+      <span class="brand-sub mono">AI RESEARCH</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {NAV.map((n) => <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>{n.label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <SearchDialog />
+      <ThemeToggle />
+      <button id="menu-toggle" class="btn btn-ghost menu-btn" aria-label="菜单">☰</button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="wrap mobile-nav" aria-label="移动端导航">
+    {NAV.map((n) => <a class="nav-link" data-active={active(n.href)} href={href(n.href)}>{n.label}</a>)}
+  </nav>
+</header>
+<script>
+  const t = document.getElementById('menu-toggle');
+  const m = document.getElementById('mobile-nav');
+  t?.addEventListener('click', () => { if (m) m.classList.toggle('open'); });
+</script>
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(var(--ink) / 0.72);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid rgb(var(--line) / var(--line-alpha));
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; gap: 1rem;
+  }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: -.02em; }
+  .brand-name { font-size: 1.02rem; }
+  .brand-sub {
+    font-size: .62rem; font-weight: 400; letter-spacing: .12em;
+    color: rgb(var(--muted)); padding-left: .55rem;
+    border-left: 1px solid rgb(var(--line) / 0.16);
+  }
+  .desktop-nav { display: flex; align-items: center; gap: .55rem; }
+  .header-actions { display: flex; align-items: center; gap: .65rem; }
+  .menu-btn { padding: .42rem .75rem; font-size: .85rem; display: none; }
+  .mobile-nav { display: none; padding: .6rem 0 1.2rem; flex-direction: column; gap: .3rem; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav .nav-link { padding: .55rem .4rem; }
+  @media (max-width: 1080px) {
+    .desktop-nav { display: none; }
+    .menu-btn { display: inline-flex; }
+  }
+  @media (max-width: 480px) {
+    .brand-sub { display: none; }
+  }
+</style>

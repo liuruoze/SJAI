@@ -1,0 +1,9 @@
+---
+import { render } from 'astro:content';
+interface Props { entry: any; }
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<div class="prose">
+  <Content />
+</div>
