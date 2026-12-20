@@ -1,31 +1,37 @@
 <div class="hero-canvas-wrap" aria-hidden="true">
+  <div class="hero-nebula hero-nebula-1"></div>
+  <div class="hero-nebula hero-nebula-2"></div>
+  <div class="hero-nebula hero-nebula-3"></div>
   <canvas id="hero-canvas"></canvas>
-  <div class="hero-aurora hero-aurora-1"></div>
-  <div class="hero-aurora hero-aurora-2"></div>
   <div class="grid-bg"></div>
   <div class="hero-vignette"></div>
 </div>
 <style>
   .hero-canvas-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .hero-aurora {
-    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+  .hero-nebula {
+    position: absolute; border-radius: 50%; filter: blur(95px); opacity: .62;
     transform: translateZ(0);
   }
-  .hero-aurora-1 {
-    width: clamp(340px, 48vw, 680px); height: clamp(340px, 48vw, 680px);
-    right: -6%; top: -12%;
-    background: radial-gradient(circle, rgb(var(--accent) / 0.34) 0%, rgb(var(--accent2) / 0.14) 48%, transparent 72%);
+  .hero-nebula-1 {
+    width: clamp(360px, 50vw, 720px); height: clamp(360px, 50vw, 720px);
+    right: -6%; top: -16%;
+    background: radial-gradient(circle, rgb(var(--accent) / 0.34) 0%, rgb(var(--accent2) / 0.18) 46%, transparent 72%);
   }
-  .hero-aurora-2 {
-    width: clamp(280px, 38vw, 540px); height: clamp(280px, 38vw, 540px);
-    right: 16%; bottom: -22%;
-    background: radial-gradient(circle, rgb(var(--accent-vivid) / 0.2) 0%, rgb(var(--accent) / 0.08) 50%, transparent 72%);
+  .hero-nebula-2 {
+    width: clamp(300px, 40vw, 560px); height: clamp(300px, 40vw, 560px);
+    right: 18%; bottom: -22%;
+    background: radial-gradient(circle, rgb(var(--accent-vivid) / 0.22) 0%, rgb(var(--accent) / 0.08) 52%, transparent 74%);
   }
-  :root[data-theme='light'] .hero-aurora { opacity: .38; }
+  .hero-nebula-3 {
+    width: clamp(260px, 34vw, 480px); height: clamp(260px, 34vw, 480px);
+    left: -8%; top: 10%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(56, 189, 248, 0.06) 48%, transparent 72%);
+  }
+  :root[data-theme='light'] .hero-nebula { opacity: .32; }
   .hero-vignette {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, transparent 58%, rgb(var(--ink)) 100%);
+    background: linear-gradient(180deg, transparent 56%, rgb(var(--ink)) 100%);
   }
 </style>
 <script>
@@ -37,11 +43,26 @@
 
     let W = 0, H = 0, dpr = 1, raf = 0;
     let time = 0;
-    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, nx: 0, ny: 0, active: false };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    interface Star {
+      x: number; y: number; z: number; r: number;
+      baseAlpha: number; phase: number; speed: number;
+      tint: 'white' | 'cyan' | 'indigo' | 'warm';
+      cross: boolean;
+    }
+    interface ShootingStar {
+      x: number; y: number; vx: number; vy: number;
+      len: number; life: number; maxLife: number;
+    }
     interface Spark { u: number; ribbon: number; speed: number; size: number; alpha: number; }
+
+    let stars: Star[] = [];
     let sparks: Spark[] = [];
+    let meteor: ShootingStar | null = null;
+    let nextMeteorAt = 160;
+    let frameCount = 0;
 
     function isLight() {
       return document.documentElement.dataset.theme === 'light';
@@ -56,27 +77,72 @@
       canvas!.height = Math.floor(H * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      sparks = Array.from({ length: 34 }, (_, i) => ({
+      // 1. 生成多层深空星空（远/中/近景视差 + 少量星芒亮星）
+      const starCount = W < 640 ? 75 : 145;
+      const tints: Star['tint'][] = ['white', 'white', 'cyan', 'cyan', 'indigo', 'warm'];
+      stars = Array.from({ length: starCount }, (_, i) => {
+        const z = 0.22 + Math.random() * 0.78;
+        const bright = i % 15 === 0;
+        return {
+          x: Math.random() * W,
+          y: Math.random() * H * 0.92,
+          z,
+          r: bright ? 1.55 + Math.random() * 0.85 : 0.45 + z * 1.1,
+          baseAlpha: bright ? 0.65 + Math.random() * 0.3 : 0.2 + z * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.032,
+          tint: tints[i % tints.length],
+          cross: bright,
+        };
+      });
+
+      // 2. 沿神经光带游走的粒子
+      sparks = Array.from({ length: 30 }, (_, i) => ({
         u: Math.random(),
         ribbon: i % 14,
-        speed: 0.00045 + Math.random() * 0.00075,
-        size: 1.3 + Math.random() * 1.8,
-        alpha: 0.35 + Math.random() * 0.55,
+        speed: 0.00042 + Math.random() * 0.00068,
+        size: 1.2 + Math.random() * 1.7,
+        alpha: 0.35 + Math.random() * 0.52,
       }));
     }
 
-    // 计算第 r 条神经流场丝带在水平比例 u ∈ [0,1] 处的屏幕坐标
+    function spawnMeteor() {
+      const startX = W * (0.45 + Math.random() * 0.5);
+      const startY = H * (0.04 + Math.random() * 0.26);
+      const speed = 7.5 + Math.random() * 4.5;
+      const angle = Math.PI * (0.76 + Math.random() * 0.08); // 右上向左下斜划
+      meteor = {
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 85 + Math.random() * 65,
+        life: 0,
+        maxLife: 44 + Math.floor(Math.random() * 24),
+      };
+    }
+
+    function starColor(tint: Star['tint'], alpha: number, light: boolean): string {
+      if (light) {
+        if (tint === 'indigo') return `rgba(79, 70, 229, ${alpha * 0.42})`;
+        return `rgba(26, 115, 232, ${alpha * 0.38})`;
+      }
+      if (tint === 'cyan') return `rgba(125, 211, 252, ${alpha})`;
+      if (tint === 'indigo') return `rgba(165, 180, 252, ${alpha})`;
+      if (tint === 'warm') return `rgba(254, 243, 199, ${alpha * 0.85})`;
+      return `rgba(241, 245, 249, ${alpha})`;
+    }
+
     function waveY(u: number, r: number, count: number, t: number): number {
       const norm = r / (count - 1);
-      const baseSlope = H * (0.76 - u * 0.34);
-      const spread = (norm - 0.5) * H * (0.22 + u * 0.36);
-      const amp = H * (0.045 + u * 0.065);
-      const w1 = Math.sin(u * 4.4 - t * 0.55 + norm * 2.8) * amp;
-      const w2 = Math.cos(u * 8.2 + t * 0.32 - norm * 4.1) * (amp * 0.32);
-      const w3 = Math.sin(u * 2.1 + t * 0.22 + r * 0.5) * (H * 0.03);
+      const baseSlope = H * (0.78 - u * 0.34);
+      const spread = (norm - 0.5) * H * (0.2 + u * 0.34);
+      const amp = H * (0.042 + u * 0.06);
+      const w1 = Math.sin(u * 4.4 - t * 0.52 + norm * 2.8) * amp;
+      const w2 = Math.cos(u * 8.2 + t * 0.3 - norm * 4.1) * (amp * 0.3);
+      const w3 = Math.sin(u * 2.1 + t * 0.2 + r * 0.5) * (H * 0.028);
       let y = baseSlope + spread + w1 + w2 + w3;
 
-      // 鼠标柔和引力波纹
       if (mouse.active) {
         const px = u * W;
         const dx = px - mouse.x;
@@ -85,7 +151,7 @@
         const radius = 210;
         if (dist < radius) {
           const pull = Math.pow(1 - dist / radius, 2);
-          y += (dy > 0 ? 1 : -1) * pull * 26;
+          y += (dy > 0 ? 1 : -1) * pull * 24;
         }
       }
       return y;
@@ -93,31 +159,132 @@
 
     function draw() {
       ctx!.clearRect(0, 0, W, H);
-      if (!reduce) time += 0.012;
+      if (!reduce) {
+        time += 0.011;
+        frameCount++;
+      }
 
       if (mouse.active) {
-        mouse.x += (mouse.tx - mouse.x) * 0.09;
-        mouse.y += (mouse.ty - mouse.y) * 0.09;
+        mouse.x += (mouse.tx - mouse.x) * 0.08;
+        mouse.y += (mouse.ty - mouse.y) * 0.08;
+        mouse.nx += ((mouse.x / W - 0.5) - mouse.nx) * 0.06;
+        mouse.ny += ((mouse.y / H - 0.5) - mouse.ny) * 0.06;
+      } else {
+        mouse.nx *= 0.96;
+        mouse.ny *= 0.96;
       }
 
       const light = isLight();
-      const ribbonCount = W < 640 ? 10 : 16;
-      const steps = W < 640 ? 46 : 76;
 
-      // 1. 绘制多层发光神经波浪丝带
+      // 0. 极细腻宇宙轨道弧线（星际与深空坐标系隐喻）
+      ctx!.save();
+      ctx!.translate(W * 0.78 - mouse.nx * 14, H * 0.36 - mouse.ny * 10);
+      ctx!.rotate(-0.26);
+      ctx!.beginPath();
+      ctx!.ellipse(0, 0, Math.min(W * 0.42, 460), Math.min(H * 0.22, 165), 0, 0, Math.PI * 2);
+      ctx!.strokeStyle = light ? 'rgba(26, 115, 232, 0.08)' : 'rgba(148, 163, 184, 0.1)';
+      ctx!.lineWidth = 0.85;
+      ctx!.setLineDash([4, 8]);
+      ctx!.stroke();
+
+      ctx!.beginPath();
+      ctx!.ellipse(0, 0, Math.min(W * 0.29, 310), Math.min(H * 0.14, 108), 0.14, 0, Math.PI * 2);
+      ctx!.strokeStyle = light ? 'rgba(79, 70, 229, 0.07)' : 'rgba(96, 165, 250, 0.12)';
+      ctx!.setLineDash([]);
+      ctx!.lineWidth = 0.7;
+      ctx!.stroke();
+      ctx!.restore();
+
+      // 1. 绘制深空多层闪烁星点（带缓慢漂移与鼠标 3D 视差）
+      for (const st of stars) {
+        if (!reduce) {
+          st.x -= 0.045 * st.z;
+          st.y -= 0.012 * st.z;
+          if (st.x < -10) st.x = W + 10;
+          if (st.y < -10) st.y = H * 0.92;
+        }
+        const px = st.x - mouse.nx * 24 * st.z;
+        const py = st.y - mouse.ny * 18 * st.z;
+        const twinkle = 0.58 + 0.42 * Math.sin(time * 2.4 * (0.7 + st.speed * 18) + st.phase);
+        const alpha = st.baseAlpha * twinkle;
+
+        ctx!.beginPath();
+        ctx!.arc(px, py, st.r, 0, Math.PI * 2);
+        ctx!.fillStyle = starColor(st.tint, alpha, light);
+        ctx!.fill();
+
+        // 亮星十字星芒 + 柔光晕
+        if (st.cross && !light) {
+          const arm = st.r * (4.2 + twinkle * 2.2);
+          ctx!.beginPath();
+          ctx!.moveTo(px - arm, py);
+          ctx!.lineTo(px + arm, py);
+          ctx!.moveTo(px, py - arm);
+          ctx!.lineTo(px, py + arm);
+          ctx!.strokeStyle = starColor(st.tint, alpha * 0.32, false);
+          ctx!.lineWidth = 0.75;
+          ctx!.stroke();
+
+          ctx!.beginPath();
+          ctx!.arc(px, py, st.r * 3.8, 0, Math.PI * 2);
+          ctx!.fillStyle = starColor(st.tint, alpha * 0.12, false);
+          ctx!.fill();
+        }
+      }
+
+      // 2. 偶发深空流星（柔和克制，不喧宾夺主）
+      if (!reduce && !light) {
+        if (!meteor && frameCount >= nextMeteorAt) {
+          spawnMeteor();
+          nextMeteorAt = frameCount + 260 + Math.floor(Math.random() * 220);
+        }
+        if (meteor) {
+          meteor.x += meteor.vx;
+          meteor.y += meteor.vy;
+          meteor.life++;
+          const progress = meteor.life / meteor.maxLife;
+          const fade = Math.sin(progress * Math.PI);
+          const normV = Math.hypot(meteor.vx, meteor.vy) || 1;
+          const tailX = meteor.x - (meteor.vx / normV) * meteor.len;
+          const tailY = meteor.y - (meteor.vy / normV) * meteor.len;
+
+          const mg = ctx!.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
+          mg.addColorStop(0, `rgba(224, 242, 254, ${0.85 * fade})`);
+          mg.addColorStop(0.35, `rgba(56, 189, 248, ${0.38 * fade})`);
+          mg.addColorStop(1, 'rgba(129, 140, 248, 0)');
+
+          ctx!.beginPath();
+          ctx!.moveTo(meteor.x, meteor.y);
+          ctx!.lineTo(tailX, tailY);
+          ctx!.strokeStyle = mg;
+          ctx!.lineWidth = 1.4;
+          ctx!.stroke();
+
+          ctx!.beginPath();
+          ctx!.arc(meteor.x, meteor.y, 1.8, 0, Math.PI * 2);
+          ctx!.fillStyle = `rgba(255, 255, 255, ${0.9 * fade})`;
+          ctx!.fill();
+
+          if (meteor.life >= meteor.maxLife) meteor = null;
+        }
+      }
+
+      // 3. 多层发光神经波浪丝带（DeepMind 风格 + 宇宙星轨融合）
+      const ribbonCount = W < 640 ? 9 : 14;
+      const steps = W < 640 ? 44 : 72;
       for (let r = 0; r < ribbonCount; r++) {
         const norm = r / (ribbonCount - 1);
-        const grad = ctx!.createLinearGradient(0, H * 0.75, W, H * 0.2);
+        const grad = ctx!.createLinearGradient(0, H * 0.78, W, H * 0.18);
         if (light) {
-          grad.addColorStop(0, `rgba(26, 115, 232, ${0.02 + norm * 0.04})`);
-          grad.addColorStop(0.45, `rgba(2, 132, 199, ${0.1 + Math.sin(norm * Math.PI) * 0.14})`);
-          grad.addColorStop(0.8, `rgba(79, 70, 229, ${0.09 + Math.sin(norm * Math.PI) * 0.12})`);
+          grad.addColorStop(0, `rgba(26, 115, 232, ${0.02 + norm * 0.035})`);
+          grad.addColorStop(0.45, `rgba(2, 132, 199, ${0.09 + Math.sin(norm * Math.PI) * 0.13})`);
+          grad.addColorStop(0.8, `rgba(79, 70, 229, ${0.08 + Math.sin(norm * Math.PI) * 0.11})`);
           grad.addColorStop(1, `rgba(26, 115, 232, 0.02)`);
         } else {
-          grad.addColorStop(0, `rgba(56, 189, 248, ${0.02 + norm * 0.03})`);
-          grad.addColorStop(0.42, `rgba(56, 189, 248, ${0.09 + Math.sin(norm * Math.PI) * 0.18})`);
-          grad.addColorStop(0.74, `rgba(96, 165, 250, ${0.14 + Math.sin(norm * Math.PI) * 0.24})`);
-          grad.addColorStop(1, `rgba(129, 140, 248, ${0.05 + norm * 0.12})`);
+          grad.addColorStop(0, `rgba(56, 189, 248, ${0.015 + norm * 0.025})`);
+          grad.addColorStop(0.42, `rgba(56, 189, 248, ${0.08 + Math.sin(norm * Math.PI) * 0.16})`);
+          grad.addColorStop(0.74, `rgba(96, 165, 250, ${0.13 + Math.sin(norm * Math.PI) * 0.22})`);
+          grad.addColorStop(1, `rgba(129, 140, 248, ${0.05 + norm * 0.11})`);
         }
 
         ctx!.beginPath();
@@ -129,11 +296,11 @@
           else ctx!.lineTo(x, y);
         }
         ctx!.strokeStyle = grad;
-        ctx!.lineWidth = r % 4 === 0 ? 1.45 : 0.8;
+        ctx!.lineWidth = r % 4 === 0 ? 1.35 : 0.75;
         ctx!.stroke();
       }
 
-      // 2. 沿丝带游走的微光信号粒子
+      // 4. 沿丝带游走的微光星尘信号
       const pts: { x: number; y: number; a: number }[] = [];
       for (const sp of sparks) {
         if (!reduce) {
@@ -143,12 +310,12 @@
         const rIdx = sp.ribbon % ribbonCount;
         const x = sp.u * W;
         const y = waveY(sp.u, rIdx, ribbonCount, time);
-        const zoneBoost = 0.25 + Math.min(1, Math.max(0, (sp.u - 0.18) * 1.15)) * 0.75;
+        const zoneBoost = 0.24 + Math.min(1, Math.max(0, (sp.u - 0.18) * 1.15)) * 0.76;
         const a = sp.alpha * zoneBoost;
         pts.push({ x, y, a });
 
         ctx!.beginPath();
-        ctx!.arc(x, y, sp.size * 3.2, 0, Math.PI * 2);
+        ctx!.arc(x, y, sp.size * 3.1, 0, Math.PI * 2);
         ctx!.fillStyle = light
           ? `rgba(26, 115, 232, ${a * 0.12})`
           : `rgba(56, 189, 248, ${a * 0.18})`;
@@ -162,22 +329,22 @@
         ctx!.fill();
       }
 
-      // 3. 邻近信号点之间的细微突触连线
-      const linkDist = Math.min(130, W * 0.11);
+      // 5. 邻近信号星点之间的细微连线
+      const linkDist = Math.min(126, W * 0.11);
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const dx = pts[i].x - pts[j].x;
           const dy = pts[i].y - pts[j].y;
           const d = Math.hypot(dx, dy);
           if (d < linkDist) {
-            const fade = (1 - d / linkDist) * Math.min(pts[i].a, pts[j].a) * (light ? 0.22 : 0.28);
+            const fade = (1 - d / linkDist) * Math.min(pts[i].a, pts[j].a) * (light ? 0.2 : 0.25);
             ctx!.beginPath();
             ctx!.moveTo(pts[i].x, pts[i].y);
             ctx!.lineTo(pts[j].x, pts[j].y);
             ctx!.strokeStyle = light
               ? `rgba(79, 70, 229, ${fade})`
               : `rgba(129, 140, 248, ${fade})`;
-            ctx!.lineWidth = 0.7;
+            ctx!.lineWidth = 0.65;
             ctx!.stroke();
           }
         }

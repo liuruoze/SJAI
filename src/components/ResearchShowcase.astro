@@ -1,7 +1,6 @@
 ---
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const img = (name: string) => `${base}/images/showcase/${name}`;
-const href = (p: string) => (p === '/' ? `${base}/` : `${base}${p.replace(/\/$/, '')}/`);
 
 const projects = [
   {
@@ -10,6 +9,7 @@ const projects = [
     tab: 'mini-AlphaStar',
     tag: 'IEEE ToG 2023 · JAIR 2022',
     title: 'mini-AlphaStar 与 AlphaStar 深度剖析',
+    paperTitle: 'Revisiting of AlphaStar / An Introduction of mini-AlphaStar',
     summary:
       '针对 AlphaStar 闭源且算力门槛高的问题，从零复现可在单机商业服务器训练的可伸缩原型，在 564 维原始动作空间打通监督与强化学习闭环；首次系统剖析 AlphaStar 90 场官方对局录像，揭示其五大核心短板。',
     stats: [
@@ -22,8 +22,10 @@ const projects = [
     archImg: img('mini-as-arch.webp'),
     archLabel: '系统架构',
     archCaption: 'Fig. 8 · mini-AlphaStar 监督学习、强化学习与多智能体联赛整体架构',
-    repoUrl: 'https://github.com/liuruoze/mini-AlphaStar',
-    repoLabel: 'GitHub 开源仓库',
+    codeUrl: 'https://github.com/liuruoze/mini-AlphaStar',
+    codeSub: 'mini-AlphaStar',
+    paperUrl: 'https://arxiv.org/abs/2104.06890',
+    paperSub: 'arXiv:2104.06890',
   },
   {
     id: 'hiernet-sc2',
@@ -31,6 +33,7 @@ const projects = [
     tab: 'HierNet-SC2',
     tag: 'JAIR 2022 · AAAI 2019',
     title: '多级分层网络与宏动作自动提取',
+    paperTitle: 'On Efficient Reinforcement Learning for Full-length Game of StarCraft II',
     summary:
       '利用序列模式挖掘从专家轨迹中自动提取宏动作，结合模块化三层分层强化学习架构（HierNet），将状态空间与长时决策大幅压缩，在单机 4 GPU 算力下攻克完整对局并击败全部作弊级内置 AI。',
     stats: [
@@ -43,8 +46,10 @@ const projects = [
     archImg: img('hiernet-arch.webp'),
     archLabel: '三层架构',
     archCaption: 'Fig. 18 · Controller → Base / Battle → Tech / Pop / Fight 最终三层分层架构',
-    repoUrl: 'https://github.com/liuruoze/HierNet-SC2',
-    repoLabel: 'GitHub 开源仓库',
+    codeUrl: 'https://github.com/liuruoze/HierNet-SC2',
+    codeSub: 'HierNet-SC2',
+    paperUrl: 'https://dblp.org/search?q=On+Efficient+Reinforcement+Learning+for+Full-length+Game+of+StarCraft+II',
+    paperSub: 'JAIR 2022 / DBLP',
   },
   {
     id: 'thought-game',
@@ -52,6 +57,7 @@ const projects = [
     tab: 'Thought-Game',
     tag: 'IEEE ToG 2022',
     title: '抽象前向模型（Thought-Game）与 XfrNet',
+    paperTitle: 'Efficient Reinforcement Learning for StarCraft by Abstract Forward Models and Transfer Learning',
     summary:
       '借鉴人类玩家的思维推演方式，构造轻量抽象前向模型进行自适应课程预训练，再经由 XfrNet 迁移至状态与动作空间不对等的真实游戏环境，将达到 99% 胜率的训练时间压缩至约一小时。',
     stats: [
@@ -64,8 +70,10 @@ const projects = [
     archImg: img('xfrnet-arch.webp'),
     archLabel: 'XfrNet 架构',
     archCaption: 'Fig. 7 · XfrNet 异构状态/动作空间迁移网络（ResNet-18 小地图编码 + 加权融合）',
-    repoUrl: 'https://github.com/liuruoze/Thought-SC2',
-    repoLabel: 'GitHub 开源仓库',
+    codeUrl: 'https://github.com/liuruoze/Thought-SC2',
+    codeSub: 'Thought-SC2',
+    paperUrl: 'https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Efficient%20Reinforcement%20Learning%20for%20StarCraft%20by%20Abstract%20Forward%20Models%20and%20Transfer%20Learning',
+    paperSub: 'IEEE Xplore',
   },
   {
     id: 'real-world-ai',
@@ -73,6 +81,7 @@ const projects = [
     tab: '现实复杂决策',
     tag: 'ICARCE 2026 · AMMCS 2025 · 国家软著',
     title: '从博弈游戏走向真实世界决策',
+    paperTitle: 'A Deep Reinforcement Learning Method for Control Optimization in Reservoir Operation / ICARCE 2026 Wargame',
     summary:
       '将大规模强化学习框架延伸至非完美信息兵棋推演与水库调度优化：在复杂兵棋环境中将智能指挥官胜率从 0% 提升至 86%–90%；在四川真实水库调度中验证加速收敛并完成软件著作权工程封装。',
     stats: [
@@ -85,8 +94,10 @@ const projects = [
     archImg: img('alphastar-battle.webp'),
     archLabel: '微操剖析',
     archCaption: 'Fig. 11 · 高精度多单位微操作与时序决策分析实景',
-    repoUrl: '',
-    repoLabel: '',
+    codeUrl: 'https://github.com/liuruoze',
+    codeSub: '开源框架主页',
+    paperUrl: 'https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=A%20Deep%20Reinforcement%20Learning%20Method%20for%20Control%20Optimization%20in%20Reservoir%20Operation',
+    paperSub: 'AMMCS / ICARCE',
     lightFramePrimary: true,
   },
 ];
@@ -100,7 +111,7 @@ const projects = [
   </div>
 
   <div class="showcase-grid" id="showcase-root">
-    <!-- 左侧：舒展的叙事章节（滚动触发切换） -->
+    <!-- 左侧：舒展的叙事章节 -->
     <div class="showcase-steps">
       {projects.map((p, idx) => (
         <article
@@ -116,7 +127,7 @@ const projects = [
           <h3 class="step-title">{p.title}</h3>
           <p class="step-summary">{p.summary}</p>
 
-          <!-- 移动端专属内联图片（桌面端由右侧 sticky 舞台统一承载） -->
+          <!-- 移动端内联图片 -->
           <div class="mobile-media">
             <div class={`media-shell ${p.lightFramePrimary ? 'is-light-plate' : ''}`}>
               <img src={p.primaryImg} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} />
@@ -133,15 +144,55 @@ const projects = [
             ))}
           </div>
 
-          <div class="step-links">
-            {p.repoUrl && (
-              <a class="step-link mono" href={p.repoUrl} target="_blank" rel="noopener noreferrer">
-                {p.repoLabel} ↗
-              </a>
-            )}
-            <a class="step-link muted-link mono" href={href('/achievements')}>
-              论文与成果详情 →
+          <!-- 每个项目标配 3 个交互小框：GitHub 代码 / 论文公开链接 / 邮件索取全文 -->
+          <div class="action-cards">
+            <!-- 框 1：GitHub 代码 -->
+            <a
+              class="action-card"
+              href={p.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="action-card-top">
+                <span class="mono accent action-k">01 · CODE</span>
+                <span class="mono muted action-ic" aria-hidden="true">↗</span>
+              </div>
+              <div class="action-title">GitHub 代码</div>
+              <div class="action-sub mono">{p.codeSub}</div>
             </a>
+
+            <!-- 框 2：论文公开网址 -->
+            <a
+              class="action-card"
+              href={p.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="action-card-top">
+                <span class="mono accent action-k">02 · PAPER</span>
+                <span class="mono muted action-ic" aria-hidden="true">↗</span>
+              </div>
+              <div class="action-title">论文公开页</div>
+              <div class="action-sub mono">{p.paperSub}</div>
+            </a>
+
+            <!-- 框 3：无权限时邮件索取论文（JS 拼接防爬虫，无静态 mailto） -->
+            <button
+              type="button"
+              class="action-card action-card-req paper-request-btn"
+              data-user="liuruoze"
+              data-domain="163.com"
+              data-paper={p.paperTitle}
+              data-tab={p.tab}
+              title="无下载权限？点击复制导师邮箱发信索取全文"
+            >
+              <div class="action-card-top">
+                <span class="mono accent action-k">03 · REQUEST</span>
+                <span class="mono muted action-ic" aria-hidden="true">✉</span>
+              </div>
+              <div class="action-title">索取全文</div>
+              <div class="action-sub req-hint">发邮件申请资料</div>
+            </button>
           </div>
         </article>
       ))}
@@ -150,7 +201,6 @@ const projects = [
     <!-- 右侧：DeepMind 风格 Sticky 悬浮视窗 + 顶部动态切换标签栏 -->
     <div class="showcase-sticky-col">
       <div class="sticky-stage">
-        <!-- 顶部动态切换标签页 -->
         <div class="stage-tabs" role="tablist" aria-label="代表性研究切换">
           {projects.map((p, idx) => (
             <button
@@ -166,7 +216,6 @@ const projects = [
           ))}
         </div>
 
-        <!-- 主图像视窗（交叉淡入 + 实景/架构双视图切换） -->
         <div class="stage-viewport">
           {projects.map((p, idx) => (
             <div
@@ -174,25 +223,21 @@ const projects = [
               data-slide-index={idx}
               data-mode="primary"
             >
-              <!-- 实景图 -->
               <div class={`slide-layer layer-primary ${p.lightFramePrimary ? 'plate-light' : ''}`}>
                 <img src={p.primaryImg} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} />
               </div>
 
-              <!-- 论文架构图 / 补充视图 -->
               <div class={`slide-layer layer-arch ${p.id === 'real-world-ai' ? '' : 'plate-light'}`}>
                 <img src={p.archImg} alt={`${p.title} 架构图`} loading="lazy" />
               </div>
 
               <div class="slide-scrim" aria-hidden="true"></div>
 
-              <!-- 右上角轻量切换胶囊：实景 / 架构 -->
               <div class="mode-switch" role="group" aria-label="切换实景与架构图">
                 <button type="button" class="mode-btn mono is-on" data-set-mode="primary">{p.primaryLabel}</button>
                 <button type="button" class="mode-btn mono" data-set-mode="arch">{p.archLabel}</button>
               </div>
 
-              <!-- 底部极简图注 -->
               <div class="slide-hud">
                 <div class="hud-top">
                   <span class="mono accent hud-badge">{p.tag}</span>
@@ -206,7 +251,6 @@ const projects = [
           ))}
         </div>
 
-        <!-- 底部柔和进度指示条 -->
         <div class="stage-progress" aria-hidden="true">
           <div class="stage-progress-fill" id="showcase-progress-fill"></div>
         </div>
@@ -216,6 +260,8 @@ const projects = [
 </section>
 
 <script>
+  import { copyText, showToast } from '../scripts/clipboard';
+
   (function () {
     const root = document.getElementById('showcase-root');
     if (!root) return;
@@ -242,7 +288,7 @@ const projects = [
       }
     }
 
-    // 1. 滚动同步：以视口中上部（42%）为锚点判断当前章节，丝滑且无抖动
+    // 1. 滚动同步
     let ticking = false;
     function syncOnScroll() {
       ticking = false;
@@ -272,7 +318,7 @@ const projects = [
       { passive: true }
     );
 
-    // 2. 点击右侧上方标签页：立即切换视图并平滑滚动到对应项目说明
+    // 2. 点击右侧上方标签页跳转
     tabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.tabIndex || 0);
@@ -285,7 +331,7 @@ const projects = [
       });
     });
 
-    // 3. 每个视窗内的「实景 / 架构图」双模式切换
+    // 3. 实景 / 架构双模式切换
     slides.forEach((slide) => {
       const capEl = slide.querySelector('.hud-caption') as HTMLElement | null;
       const modeBtns = Array.from(slide.querySelectorAll('.mode-btn')) as HTMLButtonElement[];
@@ -299,6 +345,28 @@ const projects = [
               mode === 'arch' ? capEl.dataset.capArch || '' : capEl.dataset.capPrimary || '';
           }
         });
+      });
+    });
+
+    // 4. 框 3：防爬虫邮箱拼接 + 一键复制索取论文（零 mailto，兼容内网 HTTP）
+    root.querySelectorAll('.paper-request-btn').forEach((btn) => {
+      const el = btn as HTMLButtonElement;
+      const email = `${el.dataset.user || ''}@${el.dataset.domain || ''}`;
+      const tabName = el.dataset.tab || '论文';
+      const hint = el.querySelector('.req-hint') as HTMLElement | null;
+
+      el.addEventListener('click', async () => {
+        if (hint) {
+          hint.textContent = email;
+          hint.classList.add('mono');
+        }
+        const ok = await copyText(email);
+        showToast(
+          ok
+            ? `已复制邮箱 ${email}，发信注明索取「${tabName}」论文全文即可`
+            : `请发邮件至 ${email} 注明索取「${tabName}」论文全文`,
+          3400
+        );
       });
     });
 
@@ -328,8 +396,8 @@ const projects = [
 
   .showcase-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    gap: clamp(2.2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
     align-items: start;
   }
 
@@ -339,11 +407,11 @@ const projects = [
     flex-direction: column;
   }
   .showcase-step {
-    min-height: 62vh;
+    min-height: 66vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 2.5rem 0;
+    padding: 2.6rem 0;
     border-top: 1px solid rgb(var(--line) / 0.08);
     opacity: .34;
     transition: opacity .45s cubic-bezier(.22, 1, .36, 1), border-color .45s ease;
@@ -378,55 +446,106 @@ const projects = [
     background: rgb(var(--line) / 0.03);
   }
   .step-title {
-    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+    font-size: clamp(1.42rem, 2.4vw, 2rem);
     font-weight: 600;
     letter-spacing: -.028em;
     line-height: 1.24;
     margin: 0;
   }
   .step-summary {
-    font-size: .96rem;
+    font-size: .95rem;
     line-height: 1.8;
     color: rgb(var(--muted));
-    margin: 1.1rem 0 0;
-    max-width: 500px;
+    margin: 1.05rem 0 0;
+    max-width: 520px;
   }
 
   .step-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem;
-    margin-top: 1.8rem;
-    padding-top: 1.4rem;
+    gap: 1.15rem;
+    margin-top: 1.65rem;
+    padding-top: 1.3rem;
     border-top: 1px solid rgb(var(--line) / 0.08);
   }
   .stat-val {
-    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-size: clamp(1.12rem, 1.7vw, 1.4rem);
     font-weight: 600;
     color: rgb(var(--fg));
     letter-spacing: -.02em;
   }
   .stat-key {
-    font-size: .78rem;
+    font-size: .77rem;
     color: rgb(var(--muted));
     margin-top: .25rem;
     line-height: 1.5;
   }
 
-  .step-links {
+  /* 三联小框：Code / Paper / Email Request */
+  .action-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+    margin-top: 1.5rem;
+  }
+  .action-card {
     display: flex;
-    gap: 1.4rem;
-    flex-wrap: wrap;
-    margin-top: 1.7rem;
+    flex-direction: column;
+    text-align: left;
+    padding: .82rem .9rem;
+    border-radius: 14px;
+    border: 1px solid rgb(var(--line) / 0.11);
+    background: rgb(var(--panel) / 0.65);
+    backdrop-filter: blur(10px);
+    color: rgb(var(--fg));
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1), background .25s ease;
   }
-  .step-link {
-    font-size: .82rem;
+  .action-card:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--accent) / 0.5);
+    background: rgb(var(--accent) / 0.08);
+  }
+  .action-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .45rem;
+  }
+  .action-k {
+    font-size: .62rem;
+    letter-spacing: .08em;
+    font-weight: 600;
+  }
+  .action-ic {
+    font-size: .74rem;
+    transition: transform .2s ease, color .2s ease;
+  }
+  .action-card:hover .action-ic {
     color: rgb(var(--accent));
-    transition: opacity .2s ease;
+    transform: translate(1px, -1px);
   }
-  .step-link:hover { opacity: .8; }
-  .muted-link { color: rgb(var(--muted)); }
-  .muted-link:hover { color: rgb(var(--fg)); }
+  .action-title {
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .action-sub {
+    font-size: .68rem;
+    color: rgb(var(--muted));
+    margin-top: .28rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .action-card-req {
+    border-style: dashed;
+    border-color: rgb(var(--accent) / 0.28);
+  }
+  .action-card-req:hover {
+    border-style: solid;
+  }
 
   .mobile-media { display: none; }
 
@@ -449,7 +568,6 @@ const projects = [
     box-shadow: 0 20px 60px rgb(15 23 42 / 0.08);
   }
 
-  /* 右侧上方同步切换标签栏 */
   .stage-tabs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -480,9 +598,7 @@ const projects = [
     text-overflow: ellipsis;
     transition: all .28s cubic-bezier(.22, 1, .36, 1);
   }
-  .stage-tab:hover {
-    color: rgb(var(--fg));
-  }
+  .stage-tab:hover { color: rgb(var(--fg)); }
   .stage-tab.is-active {
     background: rgb(var(--panel-elevated));
     border-color: rgb(var(--accent) / 0.38);
@@ -499,7 +615,6 @@ const projects = [
     font-size: .68rem;
   }
 
-  /* 图像画框 */
   .stage-viewport {
     position: relative;
     aspect-ratio: 16 / 10.6;
@@ -558,7 +673,6 @@ const projects = [
     background: linear-gradient(180deg, rgba(5, 8, 17, 0.22) 0%, transparent 28%, rgba(5, 8, 17, 0.12) 58%, rgba(5, 8, 17, 0.9) 100%);
   }
 
-  /* 右上角实景 / 架构小切换 */
   .mode-switch {
     position: absolute;
     top: .85rem;
@@ -625,21 +739,10 @@ const projects = [
   }
 
   @media (max-width: 980px) {
-    .showcase-grid {
-      grid-template-columns: 1fr;
-    }
-    .showcase-sticky-col {
-      display: none;
-    }
-    .showcase-step {
-      min-height: auto;
-      opacity: 1;
-      padding: 2.2rem 0;
-    }
-    .mobile-media {
-      display: block;
-      margin-top: 1.35rem;
-    }
+    .showcase-grid { grid-template-columns: 1fr; }
+    .showcase-sticky-col { display: none; }
+    .showcase-step { min-height: auto; opacity: 1; padding: 2.2rem 0; }
+    .mobile-media { display: block; margin-top: 1.35rem; }
     .media-shell {
       border-radius: 16px;
       overflow: hidden;
@@ -647,23 +750,12 @@ const projects = [
       aspect-ratio: 16 / 10;
       background: #050811;
     }
-    .media-shell.is-light-plate {
-      background: #f8fafc;
-      padding: .5rem;
-    }
-    .media-shell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border-radius: 12px;
-    }
-    .media-shell.is-light-plate img {
-      object-fit: contain;
-    }
-    .mobile-cap {
-      font-size: .72rem;
-      margin-top: .55rem;
-    }
+    .media-shell.is-light-plate { background: #f8fafc; padding: .5rem; }
+    .media-shell img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }
+    .media-shell.is-light-plate img { object-fit: contain; }
+    .mobile-cap { font-size: .72rem; margin-top: .55rem; }
+  }
+  @media (max-width: 560px) {
+    .action-cards { grid-template-columns: 1fr; }
   }
 </style>

@@ -9,7 +9,7 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
 ---
 <BaseLayout>
 
-  <!-- 1. 极简电影感首屏（大幅削减文字，真实星际争霸 II 氛围 + 神经光带） -->
+  <!-- 1. 极简宇宙与神经光带首屏：SJAI 醒目领衔 -->
   <section class="hero-stage">
     <div class="hero-photo" style={`background-image:url('${heroBg}')`} aria-hidden="true"></div>
     <HeroCanvas />
@@ -17,11 +17,15 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     <div class="wrap hero-content">
       <div class="hero-eyebrow">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span class="mono">SJAI LAB · 三江学院计算机科学与工程学院</span>
+        <span class="mono">SUPER JOINT ARTIFICIAL INTELLIGENCE · 三江学院计算机科学与工程学院</span>
       </div>
 
       <h1 class="hero-title">
-        <span>探索复杂博弈的</span>
+        <span class="hero-title-row">
+          <span class="hero-brand-mark">SJAI</span>
+          <span class="hero-dash" aria-hidden="true">—</span>
+          <span>探索复杂博弈的</span>
+        </span>
         <span class="grad-text">智能决策边界</span>
       </h1>
 
@@ -45,7 +49,7 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
   <!-- 2. DeepMind 风格 Sticky Scrollytelling 代表性工程与论文展示 -->
   <ResearchShowcase />
 
-  <!-- 3. 精简三卡片：小组底座（信息克制，不再堆砌密集文字墙） -->
+  <!-- 3. 精简三卡片：小组底座 -->
   <section class="wrap lab-pillars reveal">
     <div class="pillars-head">
       <div>
@@ -85,7 +89,7 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
     </div>
   </section>
 
-  <!-- 4. 轻盈的底部招新入口（详细规则归入各子页面，首页保持呼吸感） -->
+  <!-- 4. 轻盈的底部招新入口 -->
   <section class="wrap closing-section reveal">
     <div class="card closing-band">
       <div>
@@ -113,25 +117,24 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
   .hero-stage {
     position: relative;
     overflow: hidden;
-    min-height: min(86vh, 820px);
+    min-height: min(86vh, 840px);
     display: flex;
     align-items: center;
     padding: clamp(5rem, 10vw, 8rem) 0 clamp(4rem, 7vw, 6rem);
   }
-  /* 真实星际争霸 II 战局背景图：极克制低饱和混合，立刻赋予实验主题辨识度 */
   .hero-photo {
     position: absolute;
     inset: 0;
     background-size: cover;
     background-position: 68% center;
-    opacity: 0.2;
-    filter: saturate(0.75) contrast(1.08);
-    -webkit-mask-image: radial-gradient(ellipse 78% 72% at 72% 46%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, transparent 86%);
-    mask-image: radial-gradient(ellipse 78% 72% at 72% 46%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, transparent 86%);
+    opacity: 0.16;
+    filter: saturate(0.72) contrast(1.08);
+    -webkit-mask-image: radial-gradient(ellipse 76% 70% at 72% 48%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.32) 56%, transparent 86%);
+    mask-image: radial-gradient(ellipse 76% 70% at 72% 48%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.32) 56%, transparent 86%);
     pointer-events: none;
   }
   :root[data-theme='light'] .hero-photo {
-    opacity: 0.1;
+    opacity: 0.08;
     filter: saturate(0.55) brightness(1.15);
   }
 
@@ -155,18 +158,38 @@ const heroBg = `${base}/images/showcase/sc2-hero-bg.webp`;
   }
   .hero-title {
     margin: 0;
-    font-size: clamp(2.8rem, 6.8vw, 5.4rem);
-    line-height: 1.08;
+    font-size: clamp(2.5rem, 6.2vw, 5.1rem);
+    line-height: 1.1;
     letter-spacing: -.04em;
     font-weight: 700;
     display: flex;
     flex-direction: column;
-    gap: .08em;
+    gap: .12em;
+  }
+  .hero-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .18em .26em;
+  }
+  .hero-brand-mark {
+    letter-spacing: -.02em;
+    color: #ffffff;
+    text-shadow: 0 0 36px rgb(var(--accent) / 0.45);
+  }
+  :root[data-theme='light'] .hero-brand-mark {
+    color: rgb(var(--accent));
+    text-shadow: none;
+  }
+  .hero-dash {
+    color: rgb(var(--accent));
+    font-weight: 300;
+    opacity: .85;
   }
   .hero-lead {
     font-size: clamp(1.04rem, 1.8vw, 1.24rem);
     line-height: 1.75;
-    max-width: 560px;
+    max-width: 580px;
     margin: 1.65rem 0 0;
     color: rgb(var(--fg) / 0.82);
   }
